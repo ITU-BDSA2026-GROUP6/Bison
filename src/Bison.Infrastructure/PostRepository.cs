@@ -16,7 +16,7 @@ public class PostRepository : IPostRepository
         return Page(_context.Observations, pageSize, page);
     }
 
-    private Author GetOrCreateAuthor(string userId)
+    private Author GetAuthor(string userId)
     {
         var user = _context.Users.SingleOrDefault(u => u.Id == userId)
          ?? throw new InvalidOperationException("Account not found.");
@@ -26,26 +26,12 @@ public class PostRepository : IPostRepository
             throw new InvalidOperationException("Account has no username.");
         }
 
-        var author = _context.Authors
-            .SingleOrDefault(a => a.BisonUserId == userId);
-
-        if (author == null)
-        {
-            author = new Author
-            {
-                BisonUserId = user.Id,
-                Name = user.UserName
-            };
-
-        _context.Authors.Add(author);
-        }
-
-        return author;
+        return user;
     }
 
     public List<Observation> GetObservationsByAuthor(string authorName, int pageSize, int page)
     {
-        return Page(_context.Observations.Where(o => o.Author.Name == authorName), pageSize, page);
+        return Page(_context.Observations.Where(o => o.Author.UserName! == authorName), pageSize, page);
     }
 
     public List<Observation> GetObservationsByTaxon(int taxonId, int pageSize, int page)
@@ -75,10 +61,11 @@ public class PostRepository : IPostRepository
         return TaxonFilter.FilterBy(root, observations);
     }
 
-    private static List<Observation> Page(IQueryable<Observation> query, int pageSize, int page)
+        private static List<Observation> Page(IQueryable<Observation> query, int pageSize, int page)
     {
         return query
             .Include(o => o.Author)
+            .Include(o => o.Likes)
             .OrderByDescending(o => o.TimeStamp)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
@@ -88,12 +75,13 @@ public class PostRepository : IPostRepository
     public int GetObservationCount() => _context.Observations.Count();
 
     public int GetObservationCountByAuthor(string authorName) =>
-        _context.Observations.Count(o => o.Author.Name == authorName);
+        _context.Observations.Count(o => o.Author.UserName! == authorName);
 
-    public Observation? GetObservationById(int id)
+        public Observation? GetObservationById(int id)
     {
         return _context.Observations
             .Include(o => o.Author)
+            .Include(o => o.Likes)
             .Include(o => o.Taxon)
             .Include(o => o.Picture)
             .Include(o => o.Comments).ThenInclude(c => c.Author)
@@ -122,7 +110,7 @@ public class PostRepository : IPostRepository
 
     public void AddObservation(string userId, string text, int? taxonId = null, Picture? picture = null)
     {
-        var author = GetOrCreateAuthor(userId);
+        var author = GetAuthor(userId);
 
         var taxon = _context.Taxons.Find(taxonId);
         if (taxon is null && taxonId.HasValue)
@@ -136,7 +124,7 @@ public class PostRepository : IPostRepository
 
     public void AddComment(string userId, int observationId, string text)
     {
-        var author = GetOrCreateAuthor(userId);
+        var author = GetAuthor(userId);
 
         var observation = _context.Observations.Find(observationId);
         if (observation is null)
@@ -156,7 +144,7 @@ public class PostRepository : IPostRepository
 
     public void AddProposal(string userId, int observationId, int taxonId, string text)
     {
-        var author = GetOrCreateAuthor(userId);
+        var author = GetAuthor(userId);
 
         var observation = _context.Observations.Find(observationId);
         if (observation is null)
@@ -181,8 +169,75 @@ public class PostRepository : IPostRepository
         _context.SaveChanges();
     }
 
+    public void Like (string userId, int postId, bool isLike)
+    {
+        var author = GetAuthor(userId);
+        if (_context.Posts.Find(postId) is null)
+            throw new ArgumentException($"Post with ID {postId} does not exist.");
+        
+        var like = _context.Likes.Find(postId, author.Id);
+        if (like is null)
+            _context.Likes.Add(new Like { PostId = postId, Author = author, IsLike = isLike });
+        else if (like.IsLike == isLike)
+            _context.Likes.Remove(like);
+        else
+        
+            like.IsLike = isLike;
+        
+        _context.SaveChanges();
+    }
+
     public List<Taxon> GetTaxons()
     {
         return _context.Taxons.ToList();
+    }
+
+
+    public PersonalData? GetPersonalData(string userId)
+    {
+        var user = _context.Users
+            .AsNoTracking()
+            .SingleOrDefault(u => u.Id == userId);
+
+        if (user is null)
+        {
+            return null;
+        }
+
+        var posts = _context.Observations
+            .AsNoTracking()
+            .Include(o => o.Taxon)
+            .Include(o => o.Picture)
+            .Where(o => o.AuthorId == userId)
+            .OrderByDescending(o => o.TimeStamp)
+            .ToList();
+
+        var comments = _context.Comments
+            .AsNoTracking()
+            .Where(c => c.AuthorId == userId)
+            .OrderByDescending(c => c.TimeStamp)
+            .ToList();
+
+        var proposals = _context.Proposals
+            .AsNoTracking()
+            .Include(p => p.Taxon)
+            .Where(p => p.AuthorId == userId)
+            .OrderByDescending(p => p.TimeStamp)
+            .ToList();
+
+        var likes = _context.Likes
+            .AsNoTracking()
+            .Include(l => l.Post)
+            .Where(l => l.AuthorId == userId)
+            .ToList();
+
+        return new PersonalData(
+            user.Id,
+            user.UserName,
+            user.Email ?? string.Empty,
+            posts,
+            comments,
+            proposals,
+            likes);
     }
 }

@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Bison.Razor.Migrations
 {
     [DbContext(typeof(BisonDbContext))]
-    [Migration("20261130085840_AddPictureLicense")]
-    partial class AddPictureLicense
+    [Migration("20261127084300_AddLikes")]
+    partial class AddLikes
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -20,101 +20,6 @@ namespace Bison.Razor.Migrations
             modelBuilder.HasAnnotation("ProductVersion", "8.0.11");
 
             modelBuilder.Entity("Bison.Domain.Models.Author", b =>
-                {
-                    b.Property<int>("AuthorId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("BisonUserId")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("AuthorId");
-
-                    b.HasIndex("BisonUserId")
-                        .IsUnique();
-
-                    b.ToTable("Authors");
-                });
-
-            modelBuilder.Entity("Bison.Domain.Models.Picture", b =>
-                {
-                    b.Property<int>("pictureId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("ContentType")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<byte[]>("Data")
-                        .IsRequired()
-                        .HasColumnType("BLOB");
-
-                    b.Property<string>("License")
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("pictureId");
-
-                    b.ToTable("Picture");
-                });
-
-            modelBuilder.Entity("Bison.Domain.Models.Post", b =>
-                {
-                    b.Property<int>("PostId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("AuthorId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Text")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("TimeStamp")
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("PostId");
-
-                    b.HasIndex("AuthorId");
-
-                    b.ToTable("Posts");
-
-                    b.UseTptMappingStrategy();
-                });
-
-            modelBuilder.Entity("Bison.Domain.Models.Taxon", b =>
-                {
-                    b.Property<int>("TaxonId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int?>("ParentId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("VernacularName")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("dwc_TaxonID")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("TaxonId");
-
-                    b.HasIndex("ParentId");
-
-                    b.ToTable("Taxons");
-                });
-
-            modelBuilder.Entity("BisonUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("TEXT");
@@ -176,6 +81,92 @@ namespace Bison.Razor.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("Bison.Domain.Models.Like", b =>
+                {
+                    b.Property<int>("PostId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("AuthorId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsLike")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("PostId", "AuthorId");
+
+                    b.HasIndex("AuthorId");
+
+                    b.ToTable("Likes");
+                });
+
+            modelBuilder.Entity("Bison.Domain.Models.Picture", b =>
+                {
+                    b.Property<int>("pictureId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("Data")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
+
+                    b.HasKey("pictureId");
+
+                    b.ToTable("Picture");
+                });
+
+            modelBuilder.Entity("Bison.Domain.Models.Post", b =>
+                {
+                    b.Property<int>("PostId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("AuthorId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("TimeStamp")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("PostId");
+
+                    b.HasIndex("AuthorId");
+
+                    b.ToTable("Posts");
+
+                    b.UseTptMappingStrategy();
+                });
+
+            modelBuilder.Entity("Bison.Domain.Models.Taxon", b =>
+                {
+                    b.Property<int>("TaxonId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("VernacularName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("dwc_TaxonID")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("TaxonId");
+
+                    b.HasIndex("ParentId");
+
+                    b.ToTable("Taxons");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -356,12 +347,23 @@ namespace Bison.Razor.Migrations
                     b.ToTable("Proposals");
                 });
 
-            modelBuilder.Entity("Bison.Domain.Models.Author", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Like", b =>
                 {
-                    b.HasOne("BisonUser", null)
-                        .WithOne()
-                        .HasForeignKey("Bison.Domain.Models.Author", "BisonUserId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                    b.HasOne("Bison.Domain.Models.Author", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bison.Domain.Models.Post", "Post")
+                        .WithMany("Likes")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Post");
                 });
 
             modelBuilder.Entity("Bison.Domain.Models.Post", b =>
@@ -395,7 +397,7 @@ namespace Bison.Razor.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("BisonUser", null)
+                    b.HasOne("Bison.Domain.Models.Author", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -404,7 +406,7 @@ namespace Bison.Razor.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("BisonUser", null)
+                    b.HasOne("Bison.Domain.Models.Author", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -419,7 +421,7 @@ namespace Bison.Razor.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BisonUser", null)
+                    b.HasOne("Bison.Domain.Models.Author", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -428,7 +430,7 @@ namespace Bison.Razor.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("BisonUser", null)
+                    b.HasOne("Bison.Domain.Models.Author", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -501,6 +503,11 @@ namespace Bison.Razor.Migrations
             modelBuilder.Entity("Bison.Domain.Models.Author", b =>
                 {
                     b.Navigation("Posts");
+                });
+
+            modelBuilder.Entity("Bison.Domain.Models.Post", b =>
+                {
+                    b.Navigation("Likes");
                 });
 
             modelBuilder.Entity("Bison.Domain.Models.Taxon", b =>

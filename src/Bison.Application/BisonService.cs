@@ -1,5 +1,5 @@
 using Bison.Domain.Models;
-public record ObservationViewModel(int ObservationId, string Author, string Message, string Timestamp, string? VernacularName, string? PictureSrc = null, string? License = null);
+public record ObservationViewModel(int ObservationId, string Author, string Message, string Timestamp, string? VernacularName, string? PictureSrc = null, int Likes = 0, int Dislikes = 0, string? License = null);
 public record CommentViewModel(string Author, string Message, string Timestamp);
 public record ProposalViewModel(string Author, string Message, string Timestamp, string? TaxonName);
 
@@ -41,14 +41,14 @@ public class ObservationService : IObservationService
     public List<CommentViewModel> GetCommentsForObservation(int observationId)
     {
         return _repo.GetCommentsForObservation(observationId)
-            .Select(c => new CommentViewModel(c.Author.Name, c.Text, c.TimeStamp.ToString(DateFormat)))
+            .Select(c => new CommentViewModel(c.Author.UserName!, c.Text, c.TimeStamp.ToString(DateFormat)))
             .ToList();
     }
 
     public List<ProposalViewModel> GetProposalsForObservation(int observationId)
     {
         return _repo.GetProposalsForObservation(observationId)
-            .Select(p => new ProposalViewModel(p.Author.Name, p.Text, p.TimeStamp.ToString(DateFormat), p.Taxon.VernacularName))
+            .Select(p => new ProposalViewModel(p.Author.UserName!, p.Text, p.TimeStamp.ToString(DateFormat), p.Taxon.VernacularName))
             .ToList();
     }
 
@@ -65,6 +65,11 @@ public class ObservationService : IObservationService
     public void AddProposal(string userId, int observationId, int taxonId, string text)
     {
         _repo.AddProposal(userId, observationId, taxonId, text);
+    }
+
+        public void Like(string userId, int postId, bool isLike)
+    {
+        _repo.Like(userId, postId, isLike);
     }
 
     public ObservationViewModel? GetObservationById(int id)
@@ -89,14 +94,18 @@ public class ObservationService : IObservationService
     {
         return GetObservationsByTaxon(taxonID,stdPageSize,currentpage);
     }
-    public int GetObservationCountByTaxon(int taxonId)
+       public int GetObservationCountByTaxon(int taxonId)
     {
         return _repo.GetObservationCountByTaxon(taxonId);    
     }
 
+        public PersonalData? GetPersonalData(string userId)
+    {
+        return _repo.GetPersonalData(userId);
+    }
+
     private static ObservationViewModel ToViewModel(Observation o) =>
-        new(o.PostId, o.Author.Name, o.Text, o.TimeStamp.ToString(DateFormat), o.Taxon?.VernacularName,
-            // Picture is inlined as a data URI (2 MB becomes ~2.7 MB of HTML); use a file handler if lists should show pictures.
-            o.Picture is null ? null : $"data:{o.Picture.ContentType};base64,{Convert.ToBase64String(o.Picture.Data)}",
+        new(o.PostId, o.Author.UserName!, o.Text, o.TimeStamp.ToString(DateFormat), o.Taxon?.VernacularName,
+            o.Picture is null ? null : $"data:{o.Picture.ContentType};base64,{Convert.ToBase64String(o.Picture.Data)}", o.Likes.Count(v => v.IsLike), o.Likes.Count(v => !v.IsLike),
             o.Picture?.License);
 }

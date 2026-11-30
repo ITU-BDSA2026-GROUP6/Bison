@@ -1,7 +1,7 @@
 using Bison.Domain.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-public class BisonDbContext : IdentityDbContext<BisonUser>
+public class BisonDbContext : IdentityDbContext<Author>
 {
     public DbSet<Post> Posts { get; set; }
     public DbSet<Observation> Observations { get; set; }
@@ -9,6 +9,8 @@ public class BisonDbContext : IdentityDbContext<BisonUser>
     public DbSet<Proposal> Proposals { get; set; }
     public DbSet<Taxon> Taxons { get; set; }
     public DbSet<Author> Authors { get; set; }
+
+    public DbSet<Like> Likes { get; set;}
 
     public BisonDbContext(DbContextOptions<BisonDbContext> options) : base(options) { }
 
@@ -18,10 +20,13 @@ public class BisonDbContext : IdentityDbContext<BisonUser>
         // A tabel pr class tabel
         modelBuilder.Entity<Post>().UseTptMappingStrategy();
 
-        modelBuilder.Entity<Author>()
-            .HasOne<BisonUser>()
-            .WithOne()
-            .HasForeignKey<Author>(a => a.BisonUserId)
-            .OnDelete(DeleteBehavior.SetNull);
+        modelBuilder.Entity<Post>()
+            .HasOne(p => p.Author)
+            .WithMany(a => a.Posts)
+            .HasForeignKey(p => p.AuthorId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Like>()
+            .HasKey(l => new {l.PostId, l.AuthorId});
     }
 }
