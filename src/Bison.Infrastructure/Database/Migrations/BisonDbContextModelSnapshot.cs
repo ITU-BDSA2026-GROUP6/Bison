@@ -112,6 +112,9 @@ namespace Bison.Razor.Migrations
                         .IsRequired()
                         .HasColumnType("BLOB");
 
+                    b.Property<string>("License")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("pictureId");
 
                     b.ToTable("Picture");

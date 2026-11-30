@@ -1,4 +1,5 @@
 @page "/Observe"
+@using Bison.Domain.Models
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @model Bison.Razor.Pages.Post.ObserveModel
 @{
@@ -22,6 +23,12 @@
 
         <label asp-for="Upload">Picture (optional, JPEG or PNG, max 2 MB):</label>
         <input asp-for="Upload" type="file" accept="image/jpeg,image/png" />
+
+        <label asp-for="SelectedLicense">License (required with a picture):</label>
+        <select asp-for="SelectedLicense" asp-items="@(new SelectList(Picture.Licenses.Keys))">
+            <option value="">-- Select a license --</option>
+        </select>
+        <a href="https://creativecommons.org/licenses/" target="_blank" rel="noopener noreferrer">About the licenses</a>
 
         <button type="submit">Share</button>
     </form>

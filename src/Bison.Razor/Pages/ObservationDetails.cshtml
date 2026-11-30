@@ -1,4 +1,5 @@
 @page "/ob/{id:int?}"
+@using Bison.Domain.Models
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @model Bison.Razor.Pages.ObservationDetailsModel
 @{
@@ -36,6 +37,18 @@ else
     if (Model.Observation.PictureSrc is not null)
     {
         <img src="@Model.Observation.PictureSrc" alt="Picture of the observed animal" style="max-width: 100%" />
+        <p>
+            <small>
+                @if (Model.Observation.License is { } license && Picture.Licenses.TryGetValue(license, out var url))
+                {
+                    <span>License: <a href="@url" target="_blank" rel="noopener noreferrer">@license</a></span>
+                }
+                else
+                {
+                    <span>No license specified</span>
+                }
+            </small>
+        </p>
     }
 
     if (!string.IsNullOrEmpty(Model.Observation.VernacularName))

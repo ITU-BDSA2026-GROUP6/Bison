@@ -26,6 +26,9 @@ public class ObserveModel : PageModel
     public IFormFile? Upload { get; set; }
 
     [BindProperty]
+    public string? SelectedLicense { get; set; }
+
+    [BindProperty]
     public string Message { get; set; } = "";
 
     public List<SelectListItem> Taxons { get; set; } = new();
@@ -87,7 +90,13 @@ public class ObserveModel : PageModel
             ModelState.AddModelError(nameof(Upload), "The picture must be a JPEG or PNG.");
             return null;
         }
-        return new Picture { Data = data, ContentType = contentType };
+        if (SelectedLicense is null || !Picture.Licenses.ContainsKey(SelectedLicense))
+        {
+            ModelState.AddModelError(nameof(SelectedLicense), "Please select a Creative Commons license for the picture.");
+            return null;
+        }
+
+        return new Picture { Data = data, ContentType = contentType, License = SelectedLicense };
     }
 
     private void LoadTaxons()
