@@ -16,7 +16,7 @@ namespace Bison.Razor.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.11");
 
-            modelBuilder.Entity("Bison.Razor.Models.Author", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Author", b =>
                 {
                     b.Property<int>("AuthorId")
                         .ValueGeneratedOnAdd()
@@ -41,7 +41,7 @@ namespace Bison.Razor.Migrations
                     b.ToTable("Authors");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Picture", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Picture", b =>
                 {
                     b.Property<int>("pictureId")
                         .ValueGeneratedOnAdd()
@@ -55,12 +55,15 @@ namespace Bison.Razor.Migrations
                         .IsRequired()
                         .HasColumnType("BLOB");
 
+                    b.Property<string>("License")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("pictureId");
 
                     b.ToTable("Picture");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Post", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Post", b =>
                 {
                     b.Property<int>("PostId")
                         .ValueGeneratedOnAdd()
@@ -85,7 +88,7 @@ namespace Bison.Razor.Migrations
                     b.UseTptMappingStrategy();
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Taxon", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Taxon", b =>
                 {
                     b.Property<int>("TaxonId")
                         .ValueGeneratedOnAdd()
@@ -304,9 +307,9 @@ namespace Bison.Razor.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Comment", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Comment", b =>
                 {
-                    b.HasBaseType("Bison.Razor.Models.Post");
+                    b.HasBaseType("Bison.Domain.Models.Post");
 
                     b.Property<int>("ObservationId")
                         .HasColumnType("INTEGER");
@@ -316,9 +319,9 @@ namespace Bison.Razor.Migrations
                     b.ToTable("Comments");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Observation", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Observation", b =>
                 {
-                    b.HasBaseType("Bison.Razor.Models.Post");
+                    b.HasBaseType("Bison.Domain.Models.Post");
 
                     b.Property<int?>("PictureId")
                         .HasColumnType("INTEGER");
@@ -333,9 +336,9 @@ namespace Bison.Razor.Migrations
                     b.ToTable("Observations");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Proposal", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Proposal", b =>
                 {
-                    b.HasBaseType("Bison.Razor.Models.Post");
+                    b.HasBaseType("Bison.Domain.Models.Post");
 
                     b.Property<int>("ObservationId")
                         .HasColumnType("INTEGER");
@@ -350,19 +353,17 @@ namespace Bison.Razor.Migrations
                     b.ToTable("Proposals");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Author", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Author", b =>
                 {
-                    b.HasOne("BisonUser", "BisonUser")
+                    b.HasOne("BisonUser", null)
                         .WithOne()
-                        .HasForeignKey("Bison.Razor.Models.Author", "BisonUserId")
+                        .HasForeignKey("Bison.Domain.Models.Author", "BisonUserId")
                         .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("BisonUser");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Post", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Post", b =>
                 {
-                    b.HasOne("Bison.Razor.Models.Author", "Author")
+                    b.HasOne("Bison.Domain.Models.Author", "Author")
                         .WithMany("Posts")
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -371,9 +372,9 @@ namespace Bison.Razor.Migrations
                     b.Navigation("Author");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Taxon", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Taxon", b =>
                 {
-                    b.HasOne("Bison.Razor.Models.Taxon", "Parent")
+                    b.HasOne("Bison.Domain.Models.Taxon", "Parent")
                         .WithMany("Children")
                         .HasForeignKey("ParentId");
 
@@ -431,36 +432,36 @@ namespace Bison.Razor.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Comment", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Comment", b =>
                 {
-                    b.HasOne("Bison.Razor.Models.Observation", "Observation")
+                    b.HasOne("Bison.Domain.Models.Observation", "Observation")
                         .WithMany("Comments")
                         .HasForeignKey("ObservationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Bison.Razor.Models.Post", null)
+                    b.HasOne("Bison.Domain.Models.Post", null)
                         .WithOne()
-                        .HasForeignKey("Bison.Razor.Models.Comment", "PostId")
+                        .HasForeignKey("Bison.Domain.Models.Comment", "PostId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Observation");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Observation", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Observation", b =>
                 {
-                    b.HasOne("Bison.Razor.Models.Picture", "Picture")
+                    b.HasOne("Bison.Domain.Models.Picture", "Picture")
                         .WithMany()
                         .HasForeignKey("PictureId");
 
-                    b.HasOne("Bison.Razor.Models.Post", null)
+                    b.HasOne("Bison.Domain.Models.Post", null)
                         .WithOne()
-                        .HasForeignKey("Bison.Razor.Models.Observation", "PostId")
+                        .HasForeignKey("Bison.Domain.Models.Observation", "PostId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Bison.Razor.Models.Taxon", "Taxon")
+                    b.HasOne("Bison.Domain.Models.Taxon", "Taxon")
                         .WithMany("Observations")
                         .HasForeignKey("TaxonId");
 
@@ -469,21 +470,21 @@ namespace Bison.Razor.Migrations
                     b.Navigation("Taxon");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Proposal", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Proposal", b =>
                 {
-                    b.HasOne("Bison.Razor.Models.Observation", "Observation")
+                    b.HasOne("Bison.Domain.Models.Observation", "Observation")
                         .WithMany("Proposals")
                         .HasForeignKey("ObservationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Bison.Razor.Models.Post", null)
+                    b.HasOne("Bison.Domain.Models.Post", null)
                         .WithOne()
-                        .HasForeignKey("Bison.Razor.Models.Proposal", "PostId")
+                        .HasForeignKey("Bison.Domain.Models.Proposal", "PostId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Bison.Razor.Models.Taxon", "Taxon")
+                    b.HasOne("Bison.Domain.Models.Taxon", "Taxon")
                         .WithMany("Proposals")
                         .HasForeignKey("TaxonId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -494,12 +495,12 @@ namespace Bison.Razor.Migrations
                     b.Navigation("Taxon");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Author", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Author", b =>
                 {
                     b.Navigation("Posts");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Taxon", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Taxon", b =>
                 {
                     b.Navigation("Children");
 
@@ -508,7 +509,7 @@ namespace Bison.Razor.Migrations
                     b.Navigation("Proposals");
                 });
 
-            modelBuilder.Entity("Bison.Razor.Models.Observation", b =>
+            modelBuilder.Entity("Bison.Domain.Models.Observation", b =>
                 {
                     b.Navigation("Comments");
 
