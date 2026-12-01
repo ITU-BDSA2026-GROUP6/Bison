@@ -3,12 +3,18 @@
 
 <head>
     <title>@ViewData["Title"]</title>
-    <link href="/css/style.css?v=20261002-3" rel="stylesheet" type="text/css" />
+    <!-- <link href="/css/style.css" rel="stylesheet" type="text/css" />  -->
     <link rel="icon" type="image/png" href="/favicon/favicon.ico">
+
+    <link id="site-theme" href="/css/style.css" rel="stylesheet" />
+    
+    <button type="button" id="theme-toggle">Click Me!</button>
+
 </head>
 
 <body>
     <div class="page">
+
         <h1><img src="/images/icon1.png" alt="Icon1" />Bison</h1>
 
         <div class=navigation>
@@ -51,6 +57,27 @@
             Bison &mdash; An ASP.NET Application
         </div>
     </div>
+
+    <script>
+        const stylesheet = document.getElementById("site-theme");
+        const button = document.getElementById("theme-toggle");
+        const standardStyle = "/css/style.css";
+        const funStyle = "/css/funstyle.css";
+        const savedStyle = localStorage.getItem("site-theme");
+
+        stylesheet.setAttribute(
+            "href",
+            savedStyle === funStyle ? funStyle : standardStyle
+        );
+
+        button.addEventListener("click", () => {
+            const nextStyle =
+            stylesheet.getAttribute("href") === funStyle ? standardStyle : funStyle;
+
+            stylesheet.setAttribute("href", nextStyle);
+            localStorage.setItem("site-theme", nextStyle);
+        });
+    </script>
 
 </body>
 @await RenderSectionAsync("Scripts", required: false)
