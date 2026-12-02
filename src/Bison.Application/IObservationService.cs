@@ -22,5 +22,6 @@ public interface IObservationService
 
     public List<ObservationViewModel> GetObservationsByTaxon(int taxonID, int currentpage);
 
+    Task ForgetUserAsync(string userId, bool keepObservations);
     PersonalData? GetPersonalData(string userId);
 }

@@ -240,4 +240,70 @@ public class PostRepository : IPostRepository
             proposals,
             likes);
     }
+
+    public async Task ForgetUserAsync(string userId, bool keepObservations)
+    {
+        var user = await _context.Users.SingleOrDefaultAsync(u => u.Id == userId);
+        if (user is null)
+        {
+            throw new InvalidOperationException("Account not found.");
+        }
+
+
+        const string deletedUsernamePrefix = "deleted-user";
+
+        var deletedAuthor = await _context.Users.SingleOrDefaultAsync(u => u.NormalizedUserName == "DELETED-USER");
+        if (deletedAuthor is null)
+        {
+            deletedAuthor = new Author
+            {
+                UserName = deletedUsernamePrefix,
+                NormalizedUserName = deletedUsernamePrefix.ToUpperInvariant(),
+                Email = null,
+                NormalizedEmail = null,
+                PasswordHash = null,
+            };
+            _context.Users.Add(deletedAuthor);
+        }
+
+        var observations = await _context.Observations.Where(o => o.AuthorId == userId).ToListAsync();
+        var likes = await _context.Likes.Where(l => l.AuthorId == userId).ToListAsync();
+        var comments = await _context.Comments.Where(c => c.AuthorId == userId).ToListAsync();
+        var proposals = await _context.Proposals.Where(p => p.AuthorId == userId).ToListAsync();
+
+        // keepObservations = true: remove all comments, proposals and likes, but keep observations (with author set to null)
+        // keepObservations = false: remove all posts (observations, comments, proposals)
+        if(keepObservations)
+        {
+            foreach(var observation in observations)
+            {
+                observation.AuthorId = deletedAuthor.Id;
+                observation.Author = deletedAuthor;
+            }
+            _context.Observations.RemoveRange(observations.Where(o => o is not Observation));
+        }
+        else
+        {
+            _context.Observations.RemoveRange(observations);
+        }
+
+        _context.Likes.RemoveRange(likes);
+        _context.Comments.RemoveRange(comments);
+        _context.Proposals.RemoveRange(proposals);
+
+        user.UserName = $"deleted-{Guid.NewGuid():N}";
+        user.NormalizedUserName = user.UserName.ToUpperInvariant();
+        user.Email = null;
+        user.NormalizedEmail = null;
+        user.PhoneNumber = null;
+        user.PasswordHash = null;
+        user.SecurityStamp = Guid.NewGuid().ToString();
+
+        _context.UserClaims.RemoveRange(await _context.UserClaims.Where(c => c.UserId == userId).ToListAsync());
+        _context.UserLogins.RemoveRange(await _context.UserLogins.Where(l => l.UserId == userId).ToListAsync());
+        _context.UserTokens.RemoveRange(await _context.UserTokens.Where(t => t.UserId == userId).ToListAsync());
+        _context.UserRoles.RemoveRange(await _context.UserRoles.Where(r => r.UserId == userId).ToListAsync());
+
+        await _context.SaveChangesAsync();
+    }
 }
