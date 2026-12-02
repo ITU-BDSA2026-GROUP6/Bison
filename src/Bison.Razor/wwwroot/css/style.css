@@ -1,12 +1,25 @@
+:root {
+  --paper: #f7f5ec;
+  --ink: #203b32;
+  --forest: #315b45;
+  --sage: #dce7d9;
+  --sky: #dceaf2;
+  --blue: #477ba5;
+  --gold: #c28b3c;
+}
+
+
 body {
-  background: #eccaca;
+  background: linear-gradient(180deg, var(--sky), var(--paper) 360px);
+  color: var(--ink);
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 14px;
 }
 
-a {
-  color: #26776F;
+a { 
+  color: var(--blue); 
 }
+
 
 a:hover {
   color: #333;
@@ -41,14 +54,15 @@ input[type="submit"] {
 }
 
 div.page {
-  background: white;
+  background: var(--paper);
+  border-color: var(--sage);
   border: 1px solid #cc6e6e;
   width: min(900px, calc(100% - 32px));
   margin: 30px auto;
 }
 
-div.page > h1 {
-  background: #cc6e6e;
+div.page > h1,button,input[type="submit"] {
+  background: var(--forest);
   margin: 0;
   padding: 10px 14px;
   color: white;
@@ -60,6 +74,10 @@ div.page > h1 {
 
 div.page h1 img {
   height: 1em;
+}
+
+div.page div.navigation,div.page div.footer {
+  background: var(--sage);
 }
 
 div.page div.navigation {
@@ -96,7 +114,7 @@ div.page div.navigation form button {
 
 div.page h2 {
   margin: 0 0 15px 0;
-  color: #571010;
+  color: var(--forest);
   text-shadow: 0 1px 2px #ccc;
 }
 
@@ -383,4 +401,36 @@ dialog {
 
 dialog::backdrop {
     background: rgb(0 0 0 / 50%);
+
+
+body {
+  background: linear-gradient(180deg, #e1eaec 0, #e9eee7 320px, #e9eee7 620px);
+}
+
+div.page {
+  background: var(--paper);
+  border: 1px solid var(--sage);
+}
+
+div.page > h1 {
+  background: var(--forest);
+}
+
+div.page div.navigation,
+div.page div.footer {
+  background: var(--sage);
+}
+
+div.page ul.observations li {
+  background: #f4f8f2;
+  border-color: var(--sage);
+}
+
+button,
+input[type="submit"] {
+  background: var(--forest);
+  font-size: 14px;
+  letter-spacing: normal;
+  text-shadow: none;
+  padding: 8px 14px;
 }
