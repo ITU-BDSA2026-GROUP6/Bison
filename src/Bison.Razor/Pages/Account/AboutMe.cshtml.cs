@@ -34,4 +34,22 @@ public class AboutMeModel : PageModel
         Data = data;
         return Page();
     }
+
+    public IActionResult OnPostForgetMe()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
+        //_service.ForgetUser(userId);
+        return RedirectToPage("/Index");
+    }
+
+    [BindProperty]
+    public bool KeepObservations { get; set; }
+
+    [BindProperty]
+    public bool ConfirmForgetMe { get; set; }
 }

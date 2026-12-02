@@ -372,3 +372,15 @@ ul.nav li a:hover {
     height: 27px;
   }
 }
+
+dialog {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    max-width: min(90vw, 32rem);
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 50%);
+}
