@@ -2,7 +2,8 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages.Manage;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication;
 
 namespace Bison.Razor.Pages.Account;
 
@@ -10,7 +11,6 @@ namespace Bison.Razor.Pages.Account;
 public class AboutMeModel : PageModel
 {
     private readonly IObservationService _service;
-
     public AboutMeModel(IObservationService service)
     {
         _service = service;
@@ -35,16 +35,23 @@ public class AboutMeModel : PageModel
         return Page();
     }
 
-    public IActionResult OnPostForgetMe()
+    public async Task<IActionResult> OnPostForgetMeAsync()
     {
+        if(!ConfirmForgetMe)
+        {
+            ModelState.AddModelError(string.Empty, "You must confirm that you want to delete your account.");
+            return BadRequest();
+        }
+
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(userId))
         {
             return Challenge();
         }
 
-        //_service.ForgetUser(userId);
-        return RedirectToPage("/Index");
+        await _service.ForgetUserAsync(userId, KeepObservations);
+        await HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+        return Redirect("/obs");
     }
 
     [BindProperty]
