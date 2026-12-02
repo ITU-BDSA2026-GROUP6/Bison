@@ -1,5 +1,7 @@
 @page "/Account/AboutMe"
 @model Bison.Razor.Pages.Account.AboutMeModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
 
 @{
     Layout = "/Pages/Shared/_Layout.cshtml";
@@ -17,7 +19,47 @@
 
     <dt>Account identifier</dt>
     <dd>@Model.Data.UserId</dd>
-</dl>
+</dl>¨
+
+<div>
+    <form method="post" asp-page-handler="ForgetMe">
+        <button type="button" id="open-forget-dialog">FORGET ME!</button>
+
+        <dialog id="forget-dialog">
+            <form method="post" asp-page-handler="ForgetMe">
+                <h2 id=forget-title>Delete your account?</h2>
+
+                <label>
+                    <input asp-for="KeepObservations" type="checkbox" />
+                    Do you want to keep your observations online without your account details?
+                </label>
+
+                <br />
+
+                <p>Are you sure you want to delete your account? This action is irreversible.</p>
+
+                <label>
+                    <input asp-for="ConfirmForgetMe" type="checkbox" required />
+                    Confirm
+                </label>
+
+                <div>
+                    <button type="submit">Yes, delete my account</button>
+                    <button type="button" id="cancel-forget">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+        <script>
+            const forgetDialog = document.getElementById("forget-dialog");
+
+            document.getElementById("open-forget-dialog")
+                .addEventListener("click", () => forgetDialog.showModal());
+
+            document.getElementById("cancel-forget")
+                .addEventListener("click", () => forgetDialog.close());
+        </script>
+    </form>
+</div>
 
 <h3>My posts</h3>
 @if (Model.Data.Posts.Count == 0)

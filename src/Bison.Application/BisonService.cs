@@ -104,6 +104,11 @@ public class ObservationService : IObservationService
         return _repo.GetPersonalData(userId);
     }
 
+    public async Task ForgetUserAsync(string userId, bool keepObservations)
+    {
+        await _repo.ForgetUserAsync(userId, keepObservations);
+    }
+
     private static ObservationViewModel ToViewModel(Observation o) =>
         new(o.PostId, o.Author.UserName!, o.Text, o.TimeStamp.ToString(DateFormat), o.Taxon?.VernacularName,
             o.Picture is null ? null : $"data:{o.Picture.ContentType};base64,{Convert.ToBase64String(o.Picture.Data)}", o.Likes.Count(v => v.IsLike), o.Likes.Count(v => !v.IsLike),

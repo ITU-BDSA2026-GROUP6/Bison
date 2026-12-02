@@ -24,4 +24,8 @@
     <ProjectReference Include="..\..\src\Bison.Razor\Bison.Razor.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\UserIdentityTests\ForgetMeTests.cs" />
+  </ItemGroup>
+
 </Project>

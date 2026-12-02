@@ -48,6 +48,11 @@ using (var scope = app.Services.CreateScope())
     var context = scope.ServiceProvider.GetRequiredService<BisonDbContext>();
     context.Database.Migrate();
     DbInitializer.SeedDatabase(context);
+
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<Author>>();
+
+    await SeedUserAsync(userManager, "edka@itu.dk","123456");
+    await SeedUserAsync(userManager, "debloh@itu.dk","password");
 }
 
 // Configure the HTTP request pipeline.
@@ -72,4 +77,24 @@ app.MapGet("/", () => Results.Redirect("/obs")); //Redirects to the observations
 app.Run();
 
 
+static async Task SeedUserAsync(
+    UserManager<Author> userManager, string email, string? password)
+{
+    if (await userManager.FindByEmailAsync(email) is not null) return;
+
+    if (string.IsNullOrWhiteSpace(password))throw new InvalidOperationException($"Missing seed password for {email}.");
+
+    var result = await userManager.CreateAsync
+    (
+        new Author
+    {
+        UserName = email,
+        Email = email,
+        EmailConfirmed = true
+    }, 
+        password
+    );
+
+    if (!result.Succeeded) throw new InvalidOperationException(string.Join("; ", result.Errors.Select(e => e.Description)));
+}
 public partial class Program { }

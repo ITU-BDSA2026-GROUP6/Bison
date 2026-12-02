@@ -34,4 +34,5 @@ public interface IPostRepository
     void Like(string userId, int postId, bool isLike);
 
     List<Taxon> GetTaxons();
+    Task ForgetUserAsync(string userId, bool keepObservations);
 }
