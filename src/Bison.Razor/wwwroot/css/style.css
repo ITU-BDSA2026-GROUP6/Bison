@@ -61,7 +61,7 @@ div.page {
   margin: 30px auto;
 }
 
-div.page > h1,button,input[type="submit"] {
+div.page > h1  {
   background: var(--forest);
   margin: 0;
   padding: 10px 14px;
@@ -392,16 +392,16 @@ ul.nav li a:hover {
 }
 
 dialog {
-    position: fixed;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    margin: 0;
-    max-width: min(90vw, 32rem);
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  max-width: min(90vw, 32rem);
 }
 
 dialog::backdrop {
-    background: rgb(0 0 0 / 50%);
-
+  background: rgb(0 0 0 / 50%);
+}
 
 body {
   background: linear-gradient(180deg, #e1eaec 0, #e9eee7 320px, #e9eee7 620px);
