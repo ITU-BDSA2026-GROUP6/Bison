@@ -73,12 +73,11 @@ else
         {
             <li>
                 <p>@post.Text</p>
-                <small>@post.TimeStamp — @(post.Taxon?.VernacularName ?? "No taxon")</small>
+                <small>@post.Timestamp — @(post.VernacularName ?? "No taxon")</small>
             </li>
-            @if (post.Picture is not null)
+            @if (post.PictureSrc is not null)
             {
-                <img src="data:@(post.Picture.ContentType);base64,@(Convert.ToBase64String(post.Picture.Data))"
-                    alt="Picture attached to observation" />
+                <img src="@post.PictureSrc" alt="Picture attached to observation" />
             }
         }
     </ul>
@@ -95,8 +94,8 @@ else
         @foreach (var comment in Model.Data.Comments)
         {
             <li>
-                <p>@comment.Text</p>
-                <small>@comment.TimeStamp</small>
+                <p>@comment.Message</p>
+                <small>@comment.Timestamp</small>
             </li>
         }
     </ul>
@@ -112,9 +111,9 @@ else
         @foreach (var proposal in Model.Data.Proposals)
         {
             <li>
-                <p>@proposal.Text</p>
+                <p>@proposal.Message</p>
                 <small>
-                    @proposal.TimeStamp — @(proposal.Taxon?.VernacularName ?? "No taxon")
+                    @proposal.Timestamp — @(proposal.VernacularName ?? "No taxon")
                     — Observation #@proposal.ObservationId
                 </small>
             </li>
@@ -133,7 +132,7 @@ else
         @foreach (var like in Model.Data.Likes)
         {
             <li>
-                @(like.IsLike ? "Liked" : "Disliked") the post: "@like.Post.Text"
+                @(like.IsLike ? "Liked" : "Disliked") the post: "@like.PostText"
             </li>
         }
     </ul>
