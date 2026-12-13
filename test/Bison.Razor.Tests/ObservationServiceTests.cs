@@ -99,4 +99,5 @@ public class ObservationServiceTests
         var proposals = _service.GetProposalsForObservation(observationId);
         Assert.Contains(proposals, p => p.Message == "Should be a heron");
     }
+
 }

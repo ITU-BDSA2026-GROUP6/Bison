@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication;
+using Bison.Application.ViewModels;
 
 namespace Bison.Razor.Pages.Account;
 
@@ -16,7 +17,7 @@ public class AboutMeModel : PageModel
         _service = service;
     }
 
-    public PersonalData Data {get;private set;} = default!;
+    public PersonalDataViewModel Data {get;private set;} = default!;
 
     public IActionResult OnGet()
     {

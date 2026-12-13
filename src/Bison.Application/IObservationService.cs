@@ -1,4 +1,5 @@
 using Bison.Domain.Models;
+using Bison.Application.ViewModels;
 
 public interface IObservationService
 {
@@ -16,12 +17,12 @@ public interface IObservationService
     void AddProposal(string userId, int observationId, int taxonId, string text);
     void Like (string userId, int postId, bool isLike);
 
-    public List<Taxon> GetTaxons();
+    public List<TaxonViewModel> GetTaxons();
 
     public int GetObservationCountByTaxon(int taxonID);
 
     public List<ObservationViewModel> GetObservationsByTaxon(int taxonID, int currentpage);
 
     Task ForgetUserAsync(string userId, bool keepObservations);
-    PersonalData? GetPersonalData(string userId);
+    PersonalDataViewModel? GetPersonalData(string userId);
 }

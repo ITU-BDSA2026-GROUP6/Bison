@@ -1,8 +1,5 @@
 using Bison.Domain.Models;
-public record ObservationViewModel(int ObservationId, string Author, string Message, string Timestamp, string? VernacularName, string? PictureSrc = null, int Likes = 0, int Dislikes = 0, string? License = null);
-public record CommentViewModel(string Author, string Message, string Timestamp);
-public record ProposalViewModel(string Author, string Message, string Timestamp, string? TaxonName);
-
+using Bison.Application.ViewModels;
 
 public class ObservationService : IObservationService
 {
@@ -78,9 +75,9 @@ public class ObservationService : IObservationService
         return o is null ? null : ToViewModel(o);
     }
 
-    public List<Taxon> GetTaxons()
+    public List<TaxonViewModel> GetTaxons()
     {
-        return _repo.GetTaxons();
+        return _repo.GetTaxons().Select(t => new TaxonViewModel(t.TaxonId, t.VernacularName)).ToList();
     }
 
 
@@ -99,9 +96,20 @@ public class ObservationService : IObservationService
         return _repo.GetObservationCountByTaxon(taxonId);    
     }
 
-        public PersonalData? GetPersonalData(string userId)
+        public PersonalDataViewModel? GetPersonalData(string userId)
     {
-        return _repo.GetPersonalData(userId);
+        var data = _repo.GetPersonalData(userId);
+        if (data is null) return null;
+
+        return new PersonalDataViewModel(
+            data.UserId,
+            data.Username,
+            data.Email,
+            data.Posts.Select(o => new PersonalObservationViewModel(o.Text, o.TimeStamp.ToString(DateFormat), o.Taxon?.VernacularName, o.Picture is null ? null : $"data:{o.Picture.ContentType};base64,{Convert.ToBase64String(o.Picture.Data)}")).ToList(),
+            data.Comments.Select(c => new PersonalCommentViewModel(c.Text, c.TimeStamp.ToString(DateFormat))).ToList(),
+            data.Proposals.Select(p => new PersonalProposalViewModel(p.Text, p.TimeStamp.ToString(DateFormat), p.Taxon?.VernacularName, p.ObservationId)).ToList(),
+            data.Likes.Select(l => new PersonalLikeViewModel(l.Post.Text, l.IsLike)).ToList()
+        );
     }
 
     public async Task ForgetUserAsync(string userId, bool keepObservations)
