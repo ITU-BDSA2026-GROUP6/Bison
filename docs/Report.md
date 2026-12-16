@@ -46,11 +46,66 @@ Briefly describe and illustrate the flow of activities that happen from the new 
 
 ### How to make Bison work locally
 
-There has to be some documentation on how to come from cloning your project to a running system. That is, all examiners have to know precisely what to do in which order. Likely, it is best to describe how we clone your project, which commands we have to execute, and what we are supposed to see then.
+
+### Prerequisites
+
+- Git
+- .NET 8 SDK
+
+Nothing else needs to be installed.
+In particular, no database server is needed, as Bison uses SQLite.
+
+### Steps
+
+1. Clone the repository and enter it:
+
+   ```bash
+   git clone https://github.com/ITU-BDSA2026-GROUP6/Bison.git
+   cd Bison
+   ```
+
+2. Build and start the application:
+
+   ```bash
+   dotnet run --project src/Bison.Razor
+   ```
+
+   The first run restores NuGet packages and builds the solution, which can take a minute.
+   The console prints a lot of database log output while the database is created.
+   The application is ready when the console shows:
+
+   ```
+   Now listening on: http://localhost:5273
+   Application started. Press Ctrl+C to shut down.
+   ```
+
+3. Open <http://localhost:5273> in a browser.
+
+### What you should see
+
+The browser is redirected to `/obs`, the *Public Timeline*.
+It shows 32 observations of birds per page, with pagination at the bottom and a drop-down to filter the observations by taxon.
+Clicking an author shows that author's timeline, and clicking an observation shows its details, comments and taxon proposals.
+
+To try the features that need an account, such as posting an observation, commenting or changing the username, either:
+
+- log in with the seeded account `edka@itu.dk` and password `123456`, or
+- click *Register* and create a new account.
+  Since no email service is configured locally, the page shown after registering has a link *Click here to confirm your account*, which must be clicked before logging in.
+
+### The database
+
+On startup, Bison creates a SQLite database file called `bison.db` in the operating system's temporary directory (`$TMPDIR` on macOS, `/tmp` on Linux and `%TEMP%` on Windows).
+It applies all migrations and fills the database with sample authors, taxa and observations.
+To start over with a fresh database, stop the application, delete `bison.db` and start it again.
+Another location can be used by setting the environment variable `BISONDBPATH` to the path of the database file.
+
+### Stopping the application
+
+Press `Ctrl+C` in the terminal.
+
 
 ### How to run test suite locally
-
-## How to run the test suites
 
 ### Prerequisites
 
