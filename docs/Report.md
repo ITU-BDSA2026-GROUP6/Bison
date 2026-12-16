@@ -45,9 +45,16 @@ Illustrate the architecture of your deployed application. Remember, you develope
 
 ### User activities
 
-Illustrate typical scenarios of a user journey through your Bison application. That is, start illustrating the first page that is presented to a non-authorized user, illustrate what a non-authorized user can do with your Bison application, and finally illustrate what a user can do after authentication.
+A non logged in user who opens Bison is redirected from `/` to the public timeline (`/obs`). 
+Here they can browse observations (32 per page), filter by taxon, open an author's timeline, and open an observation to read its picture, taxon, proposals and comments.
+Liking an observation or clicking *New Observation* sends them to the login page.
+New users register, confirm their account via a link, and log in, either locally or with GitHub.
 
-Make sure that the illustrations are in line with the actual behavior of your application.
+Once authenticated, the user can post observations with an optional taxon and picture, like or dislike observations, propose taxa and comment.
+From there, *Forget me* deletes the account and signs the user out; they can choose to keep their observations anonymously.
+
+![User journey of a non-authenticated user](images/user_activity.png)
+
 
 ### Sequence of functionality/calls through Bison
 
