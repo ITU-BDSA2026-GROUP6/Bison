@@ -72,9 +72,21 @@ Describe which feature you chose to implement in week 13, and how you implemente
 
 ### Build, test, release, and deployment
 
-Illustrate with a UML activity diagram how your Bison applications are built, tested, released, and deployed. That is, illustrate the flow of activities in your respective GitHub Actions workflows.
+![Build and Test workflow](images/build_and_test_activity.png){ width=50% }
+![Release workflow](images/release_activity.png){ width=50% }
+![Deploy workflow](images/deploy_activity.png){ width=50% }
 
-Describe the illustration briefly, i.e., how your application is built, tested, released, and deployed.
+Bison uses three GitHub Actions workflows, shown in the diagrams above.
+
+**Build and Test** runs on every push and pull request.
+It builds the solution and runs all unit, integration and end-to-end tests, so a change is only merged into `main` when every test passes.
+
+**Release** runs when a tag starting with `v` is pushed.
+It builds and tests the solution again, and if the tests pass, it publishes Bison for Windows, Linux and macOS and attaches the three zip files to a new GitHub Release.
+
+**Deploy** also runs when a `v` tag is pushed.
+It builds and publishes the web application and deploys it to our Azure Web App.
+It runs at the same time as Release and does not wait for its tests.
 
 ### Team work
 
