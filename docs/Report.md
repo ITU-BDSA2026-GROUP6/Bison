@@ -218,7 +218,7 @@ In total the suites contain 27 unit and integration tests and 21 end-to-end test
 
 ### License
 
-State which software license you chose for your application.
+For the project we decided to use the MIT license, as it is a simple, versatile and easy to understand license. 
 
 ### LLMs, ChatGPT, CoPilot, and others
 
