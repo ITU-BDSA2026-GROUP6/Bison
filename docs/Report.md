@@ -68,11 +68,17 @@ The request *GET /* passes through the ASP.NET Core pipeline. There is no page a
 *OnGet* returns the page, and Razor renders *Public.cshtml* inside *_Layout.cshtml*. Because the user is not logged in, the layout shows the *Register* and *Login* links. The server responds with the finished page (*200 OK*), and the browser displays it.
 
 ### Own Feature
-For week 13 we decided on implementing a like and dislike feature. The likes and dislikes is shown under an observation. The feature is only available to authenticated and logged in users. The users likes are also shown under the _About me_ page. 
+For week 13 we decided to implement a like and dislike feature. The likes and dislikes are shown under an observation. The feature is only available to authenticated users who are logged in. The likes of a user are also shown on the _About me_ page.
 
-(Hvordan har vi implementeret dette @Mikkel)
+A like or dislike is stored as a *Like* in the domain layer. It belongs to one *Post* and one *Author*, and has a boolean *IsLike* that is true for a like and false for a dislike. In *BisonDbContext* the key of a *Like* is the pair of *PostId* and *AuthorId*, so a user can have at most one reaction on each post.
 
-We chose this solution since, we saw it as a natural stepstone for the site. 
+The buttons are on the observation page (*ObservationDetails.cshtml*), as a form that posts to the handler *OnPostLike* with the value of *IsLike*. The handler reads the id of the logged-in user from the claims. If there is no user, it returns a challenge, so an anonymous user is sent to the login page and nothing is saved. Otherwise it calls *Like* on *IObservationService*, which passes the call on to *PostRepository*. This follows the same layers as the rest of Bison.
+
+The repository looks up the user's existing *Like* for the post. If there is none, it adds a new one. If the user presses the same button again, the *Like* is removed. If the user presses the other button, *IsLike* is changed. Because of this, a user can never both like and dislike the same observation. The counts shown on the buttons are calculated in *ObservationService* when the observation is converted to a view model, by counting the likes with *IsLike* true and false.
+
+The page *About me* shows the likes of the user. They are fetched with the rest of the personal data and listed as *Liked* or *Disliked* followed by the text of the post. When a user deletes the account, their likes are removed.
+
+We chose this solution since we saw it as a natural stepping stone for the site.
 
 ---
 
