@@ -1,3 +1,34 @@
+# _Bison_ Project Report
+
+### ITU BDSA 2026 Group 6
+
+| Name                 | Email         | GitHub         |
+| -------------------- | ------------- | -------------- |
+| Axel Bror Jensen     | Axje@itu.dk   | AxelBrorJensen |
+| Bertram Haack Jensen | behj@itu.dk   | bertram-a11y   |
+| August Thomsen       | s24721@itu.dk | augustersej123 |
+| Mikkel Aagaard       | Ihaa@itu.dk   | ihaa-2409      |
+| Vitus Jackson-Holck  | Vitj@itu.dk   | Vitusjh        |
+
+**Date:** December 16, 2026  
+**Group:** 6
+
+**Source code:**  
+https://github.com/ITU-BDSA2026-GROUP6
+
+**Web application URL:**  
+https://bdsagroup6bison-gggjgnevdxcaf7et.norwayeast-01.azurewebsites.net/
+
+---
+
+## Table of Contents
+
+1. [Design & Architecture](#design--architecture)
+2. [Process](#process)
+3. [Ethics](#ethics)
+
+---
+
 ## Design and architecture
 
 ### Domain model
