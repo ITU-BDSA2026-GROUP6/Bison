@@ -53,7 +53,7 @@ New users register, confirm their account via a link, and log in, either locally
 Once authenticated, the user can post observations with an optional taxon and picture, like or dislike observations, propose taxa and comment.
 From there, *Forget me* deletes the account and signs the user out; they can choose to keep their observations anonymously.
 
-![User journey of a non-authenticated user](images/User_activity.png)
+![User journey](images/User_activity.png)
 
 
 ### Sequence of functionality/calls through Bison
