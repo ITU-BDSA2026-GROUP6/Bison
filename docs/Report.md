@@ -63,8 +63,11 @@ With a UML sequence diagram, illustrate the flow of messages and data through yo
 Make sure that your illustration is complete. That is, likely for many of you there will be different kinds of "calls" and responses. Some HTTP calls and responses, some calls and responses in C# and likely some more. (Note the previous sentence is vague on purpose. I want that you create a complete illustration.)
 
 ### Own Feature
+For week 13 we decided on implementing a like and dislike feature. The (dis)likes and dislikes is shown under an observation. The feature is only available to authenticated and logged in users. The users likes are also shown under the _About me_ page. 
 
-Describe which feature you chose to implement in week 13, and how you implemented it. Focus on the interactions with other features, and use it to demonstrate your development process and CI/CD scripts.
+(Hvordan har vi implementeret dette @Mikkel)
+
+We chose this solution since, we saw it as a natural stepstone for the site. 
 
 ---
 
