@@ -58,12 +58,17 @@ From there, *Forget me* deletes the account and signs the user out; they can cho
 
 ### Sequence of functionality/calls through Bison
 
-With a UML sequence diagram, illustrate the flow of messages and data through your Bison application. Start with an HTTP request that is sent by an unauthorized user to the root endpoint of your application and end with the completely rendered web page that is returned to the user.
+The sequence diagram in this section shows what happens when an unauthorized user opens the root of Bison. The user and the server communicate with HTTP, the objects in the application call each other with C# methods, and Entity Framework Core sends SQL to the SQLite database. Solid arrows are calls and dashed arrows are returns.
 
-Make sure that your illustration is complete. That is, likely for many of you there will be different kinds of "calls" and responses. Some HTTP calls and responses, some calls and responses in C# and likely some more. (Note the previous sentence is vague on purpose. I want that you create a complete illustration.)
+![Sequence diagram of a request from an unauthorized user to the root of Bison.](images/bison_sequence_uml.png)
+
+The request *GET /* passes through the ASP.NET Core pipeline. There is no page at */*, so the endpoint in *Program.cs* answers with a redirect (*302 Found*) to */obs*. The browser requests */obs*, and the user is treated as anonymous, since the public timeline is open to everyone. ASP.NET Core creates the Razor Page *PublicModel* and calls its *OnGet* method, which handles GET requests. *PublicModel* asks *ObservationService*, which asks *PostRepository*. The repository queries *BisonDbContext*, which sends a SQL query to SQLite and returns one page of 32 observations. *ObservationService* converts them to view models. The count of observations and the list of taxa are fetched in the same way, so they are only shown as a note in the diagram.
+
+
+*OnGet* returns the page, and Razor renders *Public.cshtml* inside *_Layout.cshtml*. Because the user is not logged in, the layout shows the *Register* and *Login* links. The server responds with the finished page (*200 OK*), and the browser displays it.
 
 ### Own Feature
-For week 13 we decided on implementing a like and dislike feature. The (dis)likes and dislikes is shown under an observation. The feature is only available to authenticated and logged in users. The users likes are also shown under the _About me_ page. 
+For week 13 we decided on implementing a like and dislike feature. The likes and dislikes is shown under an observation. The feature is only available to authenticated and logged in users. The users likes are also shown under the _About me_ page. 
 
 (Hvordan har vi implementeret dette @Mikkel)
 
