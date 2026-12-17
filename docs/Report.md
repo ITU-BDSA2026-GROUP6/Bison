@@ -41,7 +41,25 @@ Illustrate the organization of your code base. That is, illustrate which layers 
 
 ### Architecture of deployed application
 
-Illustrate the architecture of your deployed application. Remember, you developed a client-server application. Illustrate the server component and to where it is deployed, illustrate a client component, and show how these communicate with each other.
+Bison follows a client-server architecture, where the user interface is accessed through a web browser and requests are processed by a server-side application. The client runs on the user’s device, while the server is deployed to Microsoft Azure App Service under the application name bdsagroup6bison. This separation allows users to access the application without installing Bison or its development tools locally. They only need a browser and an internet connection. The deployment diagram illustrates these two components, their communication over HTTPS, and the server’s connection to the database.
+
+#### Client and Server Communication
+The client is responsible for displaying the webpages and allowing users to interact with the application. Users can browse observations, submit new observations, write comments, and propose taxons through links and forms. The browser sends HTTP requests over an encrypted HTTPS connection to the deployed server. For example, opening the public timeline sends a GET request, while submitting a form to create an observation sends a POST request containing the entered information.
+The server is an ASP.NET Core application built with Razor Pages. It receives incoming requests, selects the appropriate page handler, and performs the operations required to produce a response. These operations can include validating submitted data, checking whether the user is authenticated, and retrieving or storing information. Razor Pages combines the retrieved data with page templates to generate HTML, which is returned to the browser. The browser then displays the page together with its styles, scripts, and images. Bison therefore uses server-side rendering rather than relying on a separate frontend application to construct the main pages from API responses.
+
+#### Server Structure
+Although Bison is divided into several projects, these projects are published and deployed together as one application. Its architecture can therefore be described as a layered monolith. The layers separate responsibilities within the codebase, but they do not represent independently deployed services or separate servers.
+The presentation layer, Bison.Razor, contains the Razor Pages, page handlers, and application startup configuration. It handles interactions between the browser and the application. The application layer, Bison.Application, contains services that coordinate application operations and prepare data for display. The domain layer, Bison.Domain, defines the central concepts of the application, including authors, observations, comments, proposals, and taxons. Finally, Bison.Infrastructure implements database access through repositories, Entity Framework Core, and SQLite. This division helps keep webpage handling separate from persistence details and allows different parts of the application to be tested independently.
+A typical request passes through several of these components. When a user opens the public timeline, the Razor Page handler requests observations from the application service. The service uses a repository to retrieve the relevant records through Entity Framework Core. The resulting data is prepared for the view and rendered into an HTML response. All database access occurs on the server; the browser does not establish a direct connection to the database.
+
+#### Data Storage and Authentication
+Bison uses SQLite to store application data. Unlike a database system running as a separate network service, SQLite stores its database in a file accessed by the server application. Entity Framework Core maps the application’s entities to database tables and handles database queries and updates. The database path is configured through the BISONDBPATH environment variable, with a temporary-directory fallback if this variable is not provided. Consequently, the production configuration must place the file on persistent storage if data is to be retained reliably across hosting changes.
+Authentication is handled by ASP.NET Core Identity within the same server application. The Author entity represents both an account and the owner of posts, and Identity data is stored in the same database as the other application data. After login, authentication cookies allow the server to recognize the user on subsequent requests. Ownership is associated with a stable account identifier rather than a username, so changing a username does not disconnect the account from its existing posts.
+
+#### Deployment
+Deployment is automated using GitHub Actions. Pushing a version tag beginning with v triggers a workflow that builds the application in Release configuration, publishes the required files, and deploys them to Azure App Service. When Bison starts, it applies database migrations and runs its initialization logic. GitHub Actions supports the deployment process but is not involved in normal user requests. Once deployed, the browser communicates directly with the hosted application, which processes requests and accesses its database.
+
+
 
 ### User activities
 
@@ -104,9 +122,31 @@ It runs at the same time as Release and does not wait for its tests.
 
 ### Team work
 
+#### Project board 
 Show a screenshot of your project board right before hand-in. Briefly describe which tasks are still unresolved, i.e., which features are missing from your applications or which functionality is incomplete.
 
-Briefly describe and illustrate the flow of activities that happen from the new creation of an issue (task description), over development, etc. until a feature is finally merged into the main branch of your repository.
+#### Task distribution
+How you divided features, issues, and responsibilities.
+Every week when a new part of the project was released, our group would hold a meeting, either in person, or online, where each member would select a task which they would like working on the most. If a group member felt they had chosen a more enjoyable task multiple times in a row, they would be more likely to let other members choose before them. When self-chosen tasks were created, they would be posted on the project board, where members could check in and select a pending task, if they felt like they needed either to be contributing more or had nothing else to work on.
+
+#### GitHub workflow 
+How you used branches, pull requests, reviews, and merges.
+All new task required a new branch. Pull request started being solved by each person individually, later we implemented peer review. When reviews were required, the person who created the pull request would request another group member to review the newly submitted code. Only after the review would the merge be committed.
+
+#### Communication 
+Meetings, messaging, and how you made decisions together.
+We didn't use a fixed meeting structure, however we did have a system we stuck to most of the time. Communication online, would only consist of the applications ‘Messenger’ and ‘Discord’. Whenever we would meet in person, either planned or 
+
+
+#### Integration and testing
+How you combined changes and handled failing builds or merge conflicts.
+Failed builds were mostly handled by ourselves or internally between the members of the group who were assigned to the task. If the problem couldn't be resolved, other members were involved. If there were conflicts in merging, caused by multiple members overlapping their merged areas, one of the parties would commit their merge (most often the largest or most time consuming), and the other party would regulate in accordance with the new version of code.
+
+#### Reflection
+What worked well and what you would change next time.
+
+
+
 
 ### How to make Bison work locally
 
