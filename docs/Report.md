@@ -35,9 +35,15 @@ https://bdsagroup6bison-gggjgnevdxcaf7et.norwayeast-01.azurewebsites.net/
 
 Provide an illustration of your domain model. Make sure that it is correct and complete. In case you are using ASP.NET Identity, make sure to illustrate that accordingly.
 
+![Domain models class assotiations](images/DomainUML.png)
+
+
 ### Architecture — In the small
 
 Illustrate the organization of your code base. That is, illustrate which layers exist in your (onion) architecture. Make sure to illustrate which part of your code is residing in which layer.
+
+![Onion architecture without domain models](images/OnionOrg.png)
+
 
 ### Architecture of deployed application
 
