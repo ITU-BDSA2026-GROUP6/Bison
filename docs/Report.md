@@ -42,8 +42,18 @@ Provide an illustration of your domain model. Make sure that it is correct and c
 
 Illustrate the organization of your code base. That is, illustrate which layers exist in your (onion) architecture. Make sure to illustrate which part of your code is residing in which layer.
 
-![Onion architecture without domain models](images/OnionOrg.png)
+![Prejct dependency and reference UML diagram without domain models](images/OnionOrg.png)
 
+
+There is differnece between runtime flow and general structure:
+
+runtime flow goes (diagram 2)
+
+![Onion Runtime](images/OnionRuntime.png)
+
+razor --> application --> infrastrucutre --> domain
+
+while the reference dependencies are different and match diagram 1
 
 ### Architecture of deployed application
 
