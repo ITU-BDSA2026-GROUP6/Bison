@@ -35,25 +35,80 @@ https://bdsagroup6bison-gggjgnevdxcaf7et.norwayeast-01.azurewebsites.net/
 
 Provide an illustration of your domain model. Make sure that it is correct and complete. In case you are using ASP.NET Identity, make sure to illustrate that accordingly.
 
-![Domain models class assotiations](images/DomainUML.png)
+At the core of our application are the domain models. These models describe the core concepts of our system and represent the database entities used throughout the project. The entities relating to posts are located in the `Posts` directory.
+
+`Post` is an abstract superclass describing the attributes that every post has in common: an ID, text content, and a timestamp of type `DateTime`. Every post must have exactly one author. The subclasses of `Post` are `Observation`, `Comment`, and `Proposal`.
+
+An `Observation` may have at most one picture and may be associated with at most one taxon.
+
+A `Picture` is theoretically associated with exactly one `Observation`. In the current implementation, this relationship is not enforced as a one-to-one association, so a picture may be associated with more than one observation in the code. However, this is not possible through the application. A picture has an identifier and may also have a license.
+
+An `Observation` may have zero or more comments and zero or more proposals.
+
+`Comment` is a subclass of `Post`, and each comment is associated with exactly one observation.
+
+`Proposal` is a subclass of `Post`, and each proposal is associated with exactly one observation. A proposal must include exactly one taxon, but a taxon may be included in multiple proposals.
+
+`Taxon` has an identifier and a vernacular name. A taxon may have multiple child taxa and at most one parent taxon. A root taxon has no parent, while a leaf taxon has no children.
+
+`Like` is not a subclass of `Post` because it does not require text or a timestamp. Each like is associated with exactly one post and exactly one author. Posts may have multiple likes, and authors may have multiple likes. Associating likes with `Post` rather than with a specific subclass means that future subclasses of `Post`, such as comments or proposals, can also be liked without requiring a database migration. Likes are uniquely identified by the composite key of `Author`'s `Id` and the `Post`'s `Id`.
+
+`Author` is a subclass of the imported `Microsoft.AspNetCore.Identity.IdentityUser`. The most important inherited properties for our system are `Id`, `UserName`, `Email`, and `PasswordHash`.
+
+![Domain models class associations](images/DomainUML.png)
 
 
 ### Architecture — In the small
 
 Illustrate the organization of your code base. That is, illustrate which layers exist in your (onion) architecture. Make sure to illustrate which part of your code is residing in which layer.
 
-![Prejct dependency and reference UML diagram without domain models](images/OnionOrg.png)
+Our architecture is based on the onion architecture pattern. The `Bison.Domain` project forms the innermost layer and contains the core domain models. The outermost layer is `Bison.Razor`, which contains the user interface. Dependencies point from the outer layers towards the inner layers, and lower layers do not depend on higher layers.
+
+This separation makes infrastructure changes easier. For example, replacing SQLite or Entity Framework Core would primarily require changes in `Bison.Infrastructure`, while the domain and application logic could remain unchanged.
+
+#### Project Dependencies
+
+The project structure is divided into four main layers:
+
+- **Domain:** `Bison.Domain` contains the domain models.
+- **Infrastructure:** `Bison.Infrastructure` contains implementation and external service integrations. `PostRepository` implements `IPostRepository`, while `BisonDbContext`, the database migrations, and `DbInitializer` provide Entity Framework Core and SQLite functionality.
+- **Application:** `Bison.Application` contains application interfaces and view models. `ObservationService` implements `IObservationService`, while view models provide DTOs for the UI.
+- **User interface:** `Bison.Razor` contains the Razor Pages, application startup configuration, and other UI elements such as stylesheets and icons.
+
+`Bison.Application` depends on `Bison.Domain`, because application services and interfaces work with domain models. `Bison.Infrastructure` depends on both `Bison.Application` and `Bison.Domain`. This dependency on `Bison.Application` allows `PostRepository` to implement `IPostRepository`, while the dependency on `Bison.Domain` allows it to query the database for domain entities.
+
+The UI project depends on `Bison.Application` for application contracts and view models. In `Program.cs` the implementations are registered:
+
+- `IPostRepository` is mapped to `PostRepository`.
+- `IObservationService` is mapped to `ObservationService`.
+- `BisonDbContext` is configured with SQLite.
+- `DbInitializer` and the EF Core migrations are used to initialize the database.
+
+The repository interface uses dependency inversion. `ObservationService` depends on `IPostRepository`, rather than on the concrete `PostRepository` class. Because `PostRepository` implements this interface, the substitution principle would allow the application service to use any compatible repository implementation. For the project we used the single `PostRepository`, but a later refactoring might have implemented more Repository patterns.
+
+![Project dependency and references UML diagram without domain models](images/Onion.png)
+
+#### Runtime Flow
+
+The architecture is not linear through dependencies but the principles of onion architecture still hold.
+
+The runtime flow for reading an observation is linear and goes:
+
+`Razor Page --> IObservationService --> ObservationService --> IPostRepository --> PostRepository --> BisonDbContext --> SQLite`
+
+And therefore, relating to the onion structure:
+
+`Bison.Razor --> Bison.Application --> Bison.Infrastructure --> Bison.Domain`
+
+![Onion Runtime](images/onionrun.png)
+
+The test projects are organized by the layer or system behavior they test:
+
+- `Bison.Razor.Tests` contains Razor and application-level tests. It references `Bison.Razor`, and therefore can test the UI and the application behavior it integrates with.
+- `Bison.E2ETests` contains Playwright-based end-to-end tests. It exercises the complete application, including the UI, application logic, infrastructure, and database.
+- The unit tests should isolate the layer test by replacing dependencies with test implementations.
 
 
-There is differnece between runtime flow and general structure:
-
-runtime flow goes (diagram 2)
-
-![Onion Runtime](images/OnionRuntime.png)
-
-razor --> application --> infrastrucutre --> domain
-
-while the reference dependencies are different and match diagram 1
 
 ### Architecture of deployed application
 
