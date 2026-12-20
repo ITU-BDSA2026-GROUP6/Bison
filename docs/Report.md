@@ -149,7 +149,7 @@ From there, *Forget me* deletes the account and signs the user out; they can cho
 
 The sequence diagram in this section shows what happens when an unauthorized user opens the root of Bison. The user and the server communicate with HTTP, the objects in the application call each other with C# methods, and Entity Framework Core sends SQL to the SQLite database. Solid arrows are calls and dashed arrows are returns.
 
-![Sequence diagram of a request from an unauthorized user to the root of Bison.](images/bison_sequence_uml.png)
+![Sequence diagram of a request from an unauthorized user to the root of Bison.](images/Bison_Sequence.png)
 
 The request *GET /* passes through the ASP.NET Core pipeline. There is no page at */*, so the endpoint in *Program.cs* answers with a redirect (*302 Found*) to */obs*. The browser requests */obs*, and the user is treated as anonymous, since the public timeline is open to everyone. ASP.NET Core creates the Razor Page *PublicModel* and calls its *OnGet* method, which handles GET requests. *PublicModel* asks *ObservationService*, which asks *PostRepository*. The repository queries *BisonDbContext*, which sends a SQL query to SQLite and returns one page of 32 observations. *ObservationService* converts them to view models. The count of observations and the list of taxa are fetched in the same way, so they are only shown as a note in the diagram.
 
