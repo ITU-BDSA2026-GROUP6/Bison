@@ -9,6 +9,7 @@ using Bison.Application.ViewModels;
 namespace Bison.Razor.Pages.Account;
 
 [Authorize]
+/// <summary>Shows the data stored about the logged-in user, and lets the user delete the account.</summary>
 public class AboutMeModel : PageModel
 {
     private readonly IObservationService _service;

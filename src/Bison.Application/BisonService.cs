@@ -1,9 +1,11 @@
 using Bison.Domain.Models;
 using Bison.Application.ViewModels;
 
+/// <summary>Implements <see cref="IObservationService"/> on top of <see cref="IPostRepository"/>. Converts domain objects to view models.</summary>
 public class ObservationService : IObservationService
 {
     private const string DateFormat = "MM/dd/yy H:mm:ss";
+    /// <summary>Number of observations on one page.</summary>
     public const int stdPageSize = 32;
     private readonly IPostRepository _repo;
 
@@ -117,6 +119,7 @@ public class ObservationService : IObservationService
         await _repo.ForgetUserAsync(userId, keepObservations);
     }
 
+    // Formats the timestamp, counts likes and dislikes and turns the picture into a data URI.
     private static ObservationViewModel ToViewModel(Observation o) =>
         new(o.PostId, o.Author.UserName!, o.Text, o.TimeStamp.ToString(DateFormat), o.Taxon?.VernacularName,
             o.Picture is null ? null : $"data:{o.Picture.ContentType};base64,{Convert.ToBase64String(o.Picture.Data)}", o.Likes.Count(v => v.IsLike), o.Likes.Count(v => !v.IsLike),

@@ -1,6 +1,7 @@
 using Bison.Domain.Models;
 using Bison.Application.ViewModels;
 
+/// <summary>What the Razor Pages use to read and write posts. Returns view models, so the pages do not handle domain objects.</summary>
 public interface IObservationService
 {
     public List<ObservationViewModel> GetObservations(int page);

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Bison.Razor.Pages;
 
+/// <summary>The public timeline at /obs. Shows observations newest first, one page at a time, and can filter them by taxon.</summary>
 public class PublicModel : PageModel
 {
     private readonly IObservationService _service;
