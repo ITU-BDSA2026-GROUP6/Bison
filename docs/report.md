@@ -211,6 +211,10 @@ In addition to the assigned project requirements, we created tasks for features 
 Each new task was developed on a separate branch, keeping work in progress isolated from the main branch. Tasks were described in GitHub issues, and the corresponding branches were used to implement the changes before submitting a pull request.
 Our approach to pull requests developed throughout the project. Initially, members handled their own pull requests and merged their changes individually. Later, we introduced peer review to give another group member the opportunity to examine the code before it became part of the main branch. The author of a pull request would request a review from another member, who would examine the proposed changes and provide feedback. Once the review was complete and any necessary adjustments had been made, the changes could be merged.
 
+![Flow from issue to merge in main](images/issue_to_merge.png){ width=50% }
+
+The diagram shows the path of a task from issue to merge. A task starts as an issue on the project board. The member who takes it creates a branch from *main* and opens a pull request when the work is ready. The *Build and Test* workflow runs on the pull request. After the checks pass, another member reviews the changes. The pull request is merged into *main* when the review is approved, and the issue is closed.
+
 #### Communication 
 Although we did not follow a fixed meeting schedule, we established a routine that we followed throughout most of the project. Our online communication took place through Messenger and Discord. These platforms allowed us to coordinate tasks, ask questions, and discuss problems between meetings.
 Whenever we met in person, whether during a planned work session or in connection with a lecture, we would usually agree on the next group meeting or work session. This helped maintain continuity without requiring a rigid schedule. Combined with our online communication, this approach supported a generally smooth workflow and allowed members to stay in contact while working independently.
