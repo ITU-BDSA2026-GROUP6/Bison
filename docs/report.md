@@ -33,8 +33,6 @@ https://bdsagroup6bison-gggjgnevdxcaf7et.norwayeast-01.azurewebsites.net/
 
 ### Domain model
 
-Provide an illustration of your domain model. Make sure that it is correct and complete. In case you are using ASP.NET Identity, make sure to illustrate that accordingly.
-
 At the core of our application are the domain models. These models describe the core concepts of our system and represent the database entities used throughout the project. The entities relating to posts are located in the `Posts` directory.
 
 `Post` is an abstract superclass describing the attributes that every post has in common: an ID, text content, and a timestamp of type `DateTime`. Every post must have exactly one author. The subclasses of `Post` are `Observation`, `Comment`, and `Proposal`.
@@ -59,8 +57,6 @@ An `Observation` may have zero or more comments and zero or more proposals.
 
 
 ### Architecture — In the small
-
-Illustrate the organization of your code base. That is, illustrate which layers exist in your (onion) architecture. Make sure to illustrate which part of your code is residing in which layer.
 
 Our architecture is based on the onion architecture pattern. The `Bison.Domain` project forms the innermost layer and contains the core domain models. The outermost layer is `Bison.Razor`, which contains the user interface. Dependencies point from the outer layers towards the inner layers, and lower layers do not depend on higher layers.
 
@@ -362,8 +358,9 @@ The end-to-end tests (`test/Bison.E2ETests`) use Playwright to drive a real Chro
 - `ObservationDetailsTests`: opening an observation, commenting, proposing a taxon, and anonymous users not being able to do either.
 - `AccountTests`: changing the username updates it across the site, and a username that is already taken is rejected.
 - `TimelineTests`: pagination, the taxon filter staying applied across pages, and filtering a timeline by author.
+- `LikeTests`: liking an observation, removing a like by pressing the button again, changing a like to a dislike, and anonymous users being sent to the login page.
 
-In total the suites contain 27 unit and integration tests and 21 end-to-end tests, all of which pass.
+In total the suites contain 27 unit and integration tests and 25 end-to-end tests, all of which pass.
 
 ## Ethics
 
