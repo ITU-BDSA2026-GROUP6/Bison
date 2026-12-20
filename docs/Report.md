@@ -1,6 +1,8 @@
-# _Bison_ Project Report
-
-### ITU BDSA 2026 Group 6
+---
+title: "Bison Project Report"
+subtitle: "ITU BDSA 2026 Group 6"
+date: "December 21 2026"
+---
 
 | Name                 | Email         | GitHub         |
 | -------------------- | ------------- | -------------- |
@@ -10,8 +12,6 @@
 | Mikkel Aagaard       | Ihaa@itu.dk   | ihaa-2409      |
 | Vitus Jackson-Holck  | Vitj@itu.dk   | Vitusjh        |
 
-**Date:** December 16, 2026  
-**Group:** 6
 
 **Source code:**  
 https://github.com/ITU-BDSA2026-GROUP6
@@ -23,7 +23,7 @@ https://bdsagroup6bison-gggjgnevdxcaf7et.norwayeast-01.azurewebsites.net/
 
 ## Table of Contents
 
-1. [Design & Architecture](#design--architecture)
+1. [Design and architecture](#design-and-architecture)
 2. [Process](#process)
 3. [Ethics](#ethics)
 
@@ -169,6 +169,8 @@ The repository looks up the user's existing *Like* for the post. If there is non
 
 The page *About me* shows the likes of the user. They are fetched with the rest of the personal data and listed as *Liked* or *Disliked* followed by the text of the post. When a user deletes the account, their likes are removed.
 
+The feature was developed on its own branch and merged into *main* with a pull request. The *Build and Test* workflow runs on every push and pull request, so the code was built and all tests were run before the change reached *main*. Likes also had to work together with the user data feature: the likes of a user are part of the personal data shown on _About me_ and are removed when the user is forgotten. Deployment to Azure is triggered by a version tag, so the feature reached the running application with the next release.
+
 We chose this solution since we saw it as a natural stepping stone for the site.
 
 ---
@@ -228,7 +230,7 @@ In a future project, we would benefit from separating discussions by topic or ta
 ### How to make Bison work locally
 
 
-### Prerequisites
+#### Prerequisites
 
 - Git
 - .NET 8 SDK
@@ -236,7 +238,7 @@ In a future project, we would benefit from separating discussions by topic or ta
 Nothing else needs to be installed.
 In particular, no database server is needed, as Bison uses SQLite.
 
-### Steps
+#### Steps
 
 1. Clone the repository and enter it:
 
@@ -262,7 +264,7 @@ In particular, no database server is needed, as Bison uses SQLite.
 
 3. Open <http://localhost:5273> in a browser.
 
-### What you should see
+#### What you should see
 
 The browser is redirected to `/obs`, the *Public Timeline*.
 It shows 32 observations of birds per page, with pagination at the bottom and a drop-down to filter the observations by taxon.
@@ -274,28 +276,28 @@ To try the features that need an account, such as posting an observation, commen
 - click *Register* and create a new account.
   Since no email service is configured locally, the page shown after registering has a link *Click here to confirm your account*, which must be clicked before logging in.
 
-### The database
+#### The database
 
 On startup, Bison creates a SQLite database file called `bison.db` in the operating system's temporary directory (`$TMPDIR` on macOS, `/tmp` on Linux and `%TEMP%` on Windows).
 It applies all migrations and fills the database with sample authors, taxa and observations.
 To start over with a fresh database, stop the application, delete `bison.db` and start it again.
 Another location can be used by setting the environment variable `BISONDBPATH` to the path of the database file.
 
-### Stopping the application
+#### Stopping the application
 
 Press `Ctrl+C` in the terminal.
 
 
 ### How to run test suite locally
 
-### Prerequisites
+#### Prerequisites
 
 - .NET 8 SDK
 - PowerShell (`pwsh`), which is needed once to install the browser for the end-to-end tests.
   It ships with Windows.
   On macOS it can be installed with `brew install --cask powershell`, and on Linux by following Microsoft's installation guide.
 
-### Steps
+#### Steps
 
 All commands are run from the root of the repository.
 
@@ -325,9 +327,9 @@ The unit and integration tests use in-memory databases.
 The end-to-end tests create their own temporary SQLite database, seed it, start the application on a free port, and delete the database again when they finish.
 The same steps are run automatically by our GitHub Actions workflow (`build_and_test.yml`) on every push and pull request.
 
-## What the tests cover
+### What the tests cover
 
-### Unit tests
+#### Unit tests
 
 The unit tests (`test/Bison.Razor.Tests`) test single classes in isolation:
 
@@ -336,7 +338,7 @@ The unit tests (`test/Bison.Razor.Tests`) test single classes in isolation:
 - `PictureTests`: only JPEG and PNG uploads are recognised, based on their file signature.
 - `ObserveUnitTests`: an anonymous user cannot post an observation.
 
-### Integration tests
+#### Integration tests
 
 The integration tests (`test/Bison.Razor.Tests`) test several layers together, against an in-memory database or an in-process web server (`WebApplicationFactory`):
 
@@ -345,7 +347,7 @@ The integration tests (`test/Bison.Razor.Tests`) test several layers together, a
 - `ForgetMeTests`: the "forget me" feature either anonymises the account and keeps its observations, or deletes them.
 - `PublicPageTests`: the public and per-user timelines respond successfully.
 
-### End-to-end tests
+#### End-to-end tests
 
 The end-to-end tests (`test/Bison.E2ETests`) use Playwright to drive a real Chromium browser against the running application:
 
@@ -374,6 +376,8 @@ The LLM models used are as follows:
 GitHub Copilot, powered by an AI assistant using the Copilot SDK in VS Code.
 
 Microsoft Copilot (powered by OpenAI's GPT models), which was made available through ITU.
+
+Claude (Anthropic), used through the Claude app.
 
 ... (Hvilke modeller i har brugt. I kan spørge chatten hvad de er.)
 
