@@ -112,6 +112,8 @@ The test projects are organized by the layer or system behavior they test:
 
 ### Architecture of deployed application
 
+![Deployment Diagram](images/Deployment_Diagram.png){ width=50% }
+
 Bison follows a client-server architecture, where the user interface is accessed through a web browser and requests are processed by a server-side application. The client runs on the user’s device, while the server is deployed to Microsoft Azure App Service under the application name bdsagroup6bison. This separation allows users to access the application without installing Bison or its development tools locally. They only need a browser and an internet connection. The deployment diagram illustrates these two components, their communication over HTTPS, and the server’s connection to the database.
 
 #### Client and Server Communication
@@ -197,24 +199,28 @@ It runs at the same time as Release and does not wait for its tests.
 Show a screenshot of your project board right before hand-in. Briefly describe which tasks are still unresolved, i.e., which features are missing from your applications or which functionality is incomplete.
 
 #### Task distribution
-How you divided features, issues, and responsibilities.
-Every week when a new part of the project was released, our group would hold a meeting, either in person, or online, where each member would select a task which they would like working on the most. If a group member felt they had chosen a more enjoyable task multiple times in a row, they would be more likely to let other members choose before them. When self-chosen tasks were created, they would be posted on the project board, where members could check in and select a pending task, if they felt like they needed either to be contributing more or had nothing else to work on.
+Each week, when a new part of the project was released, our group held a meeting, either in person or online, to distribute the tasks. During these meetings, each member selected a task based on their interests and what they would most enjoy working on. We also tried to keep this process fair. If someone felt that they had selected a particularly enjoyable task several weeks in a row, they would give the other members the opportunity to choose first.
+In addition to the assigned project requirements, we created tasks for features and improvements that we wanted to implement ourselves. These tasks were added to the GitHub project board, where members could view the remaining work and select an available task. This allowed members to take on additional responsibilities when they had completed their current work or felt that they could contribute more to the project.
+
 
 #### GitHub workflow 
-How you used branches, pull requests, reviews, and merges.
-All new task required a new branch. Pull request started being solved by each person individually, later we implemented peer review. When reviews were required, the person who created the pull request would request another group member to review the newly submitted code. Only after the review would the merge be committed.
+Each new task was developed on a separate branch, keeping work in progress isolated from the main branch. Tasks were described in GitHub issues, and the corresponding branches were used to implement the changes before submitting a pull request.
+Our approach to pull requests developed throughout the project. Initially, members handled their own pull requests and merged their changes individually. Later, we introduced peer review to give another group member the opportunity to examine the code before it became part of the main branch. The author of a pull request would request a review from another member, who would examine the proposed changes and provide feedback. Once the review was complete and any necessary adjustments had been made, the changes could be merged.
 
 #### Communication 
-Meetings, messaging, and how you made decisions together.
-We didn't use a fixed meeting structure, however we did have a system we stuck to most of the time. Communication online, would only consist of the applications ‘Messenger’ and ‘Discord’. Whenever we would meet in person, either planned or 
+Although we did not follow a fixed meeting schedule, we established a routine that we followed throughout most of the project. Our online communication took place through Messenger and Discord. These platforms allowed us to coordinate tasks, ask questions, and discuss problems between meetings.
+Whenever we met in person, whether during a planned work session or in connection with a lecture, we would usually agree on the next group meeting or work session. This helped maintain continuity without requiring a rigid schedule. Combined with our online communication, this approach supported a generally smooth workflow and allowed members to stay in contact while working independently.
+
 
 
 #### Integration and testing
-How you combined changes and handled failing builds or merge conflicts.
-Failed builds were mostly handled by ourselves or internally between the members of the group who were assigned to the task. If the problem couldn't be resolved, other members were involved. If there were conflicts in merging, caused by multiple members overlapping their merged areas, one of the parties would commit their merge (most often the largest or most time consuming), and the other party would regulate in accordance with the new version of code.
+Failed builds were usually investigated first by the member responsible for the task or by the members working on it together. This allowed the people most familiar with the changes to identify and resolve the problem. If they could not find a solution, other group members were involved to provide additional perspectives and help investigate the cause.
+Merge conflicts sometimes occurred when multiple members made changes to overlapping parts of the codebase. In these situations, we coordinated the order in which the branches were merged. Typically, the larger or more time-consuming change was merged first. The member responsible for the other branch would then update their work to match the latest version of the main branch and resolve the remaining conflicts. This approach allowed us to combine the changes while accounting for the modifications that had already been integrated.
+
 
 #### Reflection
-What worked well and what you would change next time.
+One aspect we would improve in a future project is the organization of our online communication. Most of our day-to-day communication took place through Messenger, which was convenient and worked well for quick questions and informal coordination. However, it was less effective for keeping discussions organized, particularly when several tasks were being discussed at the same time. Important messages could be overlooked, and decisions could become difficult to locate later, occasionally leading to misunderstandings or missed information.
+In a future project, we would benefit from separating discussions by topic or task and recording important decisions in the corresponding GitHub issues. This would make it easier to follow the progress of individual tasks and ensure that relevant information remained accessible to everyone.
 
 
 
