@@ -167,6 +167,8 @@ The page *About me* shows the likes of the user. They are fetched with the rest 
 
 The feature was developed on its own branch and merged into *main* with a pull request. The *Build and Test* workflow runs on every push and pull request, so the code was built and all tests were run before the change reached *main*. Likes also had to work together with the user data feature: the likes of a user are part of the personal data shown on _About me_ and are removed when the user is forgotten. Deployment to Azure is triggered by a version tag, so the feature reached the running application with the next release.
 
+The end-to-end tests in `LikeTests` cover liking, removing a like, changing a like to a dislike, and anonymous users being sent to the login page.
+
 We chose this solution since we saw it as a natural stepping stone for the site.
 
 ---
