@@ -487,3 +487,8 @@ dotnet_samples/
 echo_demo/
 
 
+
+# Editor backups and temp files
+*.vpp.bak_*
+.$*
+docs/*.pdf
