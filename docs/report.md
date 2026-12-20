@@ -198,7 +198,9 @@ It runs at the same time as Release and does not wait for its tests.
 ### Team work
 
 #### Project board 
-Show a screenshot of your project board right before hand-in. Briefly describe which tasks are still unresolved, i.e., which features are missing from your applications or which functionality is incomplete.
+![Project board right before hand-in](images/project_board.png){ width=50% }
+
+The screenshot shows the project board right before hand-in. The Todo and In progress columns are empty, and all items are in the Done column. No tasks are unresolved, and all required features are implemented. The Done column is long, so the screenshot only shows the top of it.
 
 #### Task distribution
 Each week, when a new part of the project was released, our group held a meeting, either in person or online, to distribute the tasks. During these meetings, each member selected a task based on their interests and what they would most enjoy working on. We also tried to keep this process fair. If someone felt that they had selected a particularly enjoyable task several weeks in a row, they would give the other members the opportunity to choose first.
