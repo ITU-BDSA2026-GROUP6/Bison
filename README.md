@@ -1,4 +1,4 @@
-# Bison 🦬🐦
+# Bison 
 
 Bison is a web app for sharing bird observations. You post what you've seen, with a species and an optional photo, and others can comment, suggest another species, or like the post. It was built by Group 6 for the BDSA course at ITU, autumn 2026.
 
