@@ -1,7 +1,9 @@
 using Bison.Domain.Models;
 using Bison.Application.ViewModels;
 
-/// <summary>Implements <see cref="IObservationService"/> on top of <see cref="IPostRepository"/>. Converts domain objects to view models.</summary>
+/// <summary>Implements IObservationService/> 
+/// on top of IPostRepository/>.
+/// Converts domain objects to view models.</summary>
 public class ObservationService : IObservationService
 {
     private const string DateFormat = "MM/dd/yy H:mm:ss";
