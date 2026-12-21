@@ -177,11 +177,11 @@ We chose this solution since we saw it as a natural stepping stone for the site.
 
 ### Build, test, release, and deployment
 
-![Build and Test workflow](images/build_and_test.png){ width=50% }
+![Build and Test workflow](diagrams/build_and_test.pdf){ width=50% }
 
-![Release workflow](images/release.png){ width=50% }
+![Release workflow](diagrams/release.pdf){ width=50% }
 
-![Deploy workflow](images/deploy_to_azure.png){ width=50% }
+![Deploy workflow](diagrams/deploy_to_azure.pdf){ width=50% }
 
 Bison uses three GitHub Actions workflows, shown in the diagrams above.
 
