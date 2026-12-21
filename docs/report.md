@@ -53,7 +53,7 @@ An `Observation` may have zero or more comments and zero or more proposals.
 
 `Author` is a subclass of the imported `Microsoft.AspNetCore.Identity.IdentityUser`. The most important inherited properties for our system are `Id`, `UserName`, `Email`, and `PasswordHash`.
 
-![Domain models class associations](images/DomainUML.pdf)
+![Domain models class associations](images/DomainUML.png)
 
 
 ### Architecture — In the small
@@ -82,7 +82,7 @@ The UI project depends on `Bison.Application` for application contracts and view
 
 The repository interface uses dependency inversion. `ObservationService` depends on `IPostRepository`, rather than on the concrete `PostRepository` class. Because `PostRepository` implements this interface, the substitution principle would allow the application service to use any compatible repository implementation. In the project we only use `PostRepository`, but other implementations could be added without changing `ObservationService`.
 
-![Project dependency and references UML diagram without domain models](images/Onion.pdf)
+![Project dependency and references UML diagram without domain models](images/Onion.png)
 
 #### Runtime Flow
 
@@ -96,7 +96,7 @@ And therefore, relating to the onion structure:
 
 `Bison.Razor --> Bison.Application --> Bison.Infrastructure --> Bison.Domain`
 
-![Onion Runtime](images/onionrun.pdf)
+![Onion Runtime](images/onionrun.png)
 
 The test projects are organized by the layer or system behavior they test:
 
