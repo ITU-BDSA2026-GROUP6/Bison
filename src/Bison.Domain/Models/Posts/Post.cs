@@ -1,5 +1,6 @@
 namespace Bison.Domain.Models;
 
+/// <summary>Base class for what a user writes: observations, comments and proposals.</summary>
 public abstract class Post
 {
     public int PostId { get; set; }

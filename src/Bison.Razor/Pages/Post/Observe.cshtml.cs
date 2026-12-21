@@ -11,6 +11,7 @@ namespace Bison.Razor.Pages.Post;
 
 // only allow logged in users to create new observations
 [Authorize]
+/// <summary>The page for creating an observation. A picture must be a JPEG or PNG of at most 2 MB, and needs a license.</summary>
 public class ObserveModel : PageModel
 {
     private readonly IObservationService _service;

@@ -1,5 +1,6 @@
 namespace Bison.Domain.Models;
 
+/// <summary>A suggestion that an observation shows a different taxon.</summary>
 public class Proposal : Post
 {
     public int ObservationId { get; set; }

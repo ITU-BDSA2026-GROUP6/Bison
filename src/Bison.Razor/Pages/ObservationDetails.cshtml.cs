@@ -5,6 +5,7 @@ using System.Security.Claims;
 
 namespace Bison.Razor.Pages;
 
+/// <summary>Shows one observation with its comments and proposals. Logged in users can comment, propose a taxon, and like or dislike.</summary>
 public class ObservationDetailsModel : PageModel
 {
     private readonly IObservationService _service;

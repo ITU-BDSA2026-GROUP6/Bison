@@ -1,7 +1,9 @@
 using Bison.Domain.Models;
 
+/// <summary>Adds example taxa, users and posts to the database.</summary>
 public static class DbInitializer
 {
+    /// <summary>Seeds the database when it has no users or no posts. Otherwise it does nothing.</summary>
     public static void SeedDatabase(BisonDbContext bisonContext)
     {
         if (!(bisonContext.Authors.Any() && bisonContext.Posts.Any()))

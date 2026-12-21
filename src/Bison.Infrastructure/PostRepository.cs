@@ -2,6 +2,7 @@ using Bison.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using Bison.Razor.Verified;
 
+/// <summary>Implements <see cref="IPostRepository"/> with Entity Framework Core. Reads and writes posts in the SQLite database.</summary>
 public class PostRepository : IPostRepository
 {
     private readonly BisonDbContext _context;
@@ -16,6 +17,7 @@ public class PostRepository : IPostRepository
         return Page(_context.Observations, pageSize, page);
     }
 
+    // Finds the user, and throws if the account does not exist or has no username.
     private Author GetAuthor(string userId)
     {
         var user = _context.Users.SingleOrDefault(u => u.Id == userId)
@@ -34,6 +36,7 @@ public class PostRepository : IPostRepository
         return Page(_context.Observations.Where(o => o.Author.UserName! == authorName), pageSize, page);
     }
 
+    /// <summary>Returns one page of the observations of a taxon and of all taxa below it, newest first.</summary>
     public List<Observation> GetObservationsByTaxon(int taxonId, int pageSize, int page)
     {
         return FilterByTaxon(taxonId)
@@ -61,7 +64,8 @@ public class PostRepository : IPostRepository
         return TaxonFilter.FilterBy(root, observations);
     }
 
-        private static List<Observation> Page(IQueryable<Observation> query, int pageSize, int page)
+    // One page of observations, newest first, with authors and likes loaded. Page numbers start at 1.
+    private static List<Observation> Page(IQueryable<Observation> query, int pageSize, int page)
     {
         return query
             .Include(o => o.Author)

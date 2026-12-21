@@ -1,6 +1,7 @@
 using Bison.Domain.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+/// <summary>The database context. Adds the posts and taxa to the Identity tables.</summary>
 public class BisonDbContext : IdentityDbContext<Author>
 {
     public DbSet<Post> Posts { get; set; }

@@ -1,0 +1,34 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=22, labelloc=t, label=<<B>Task flow from issue to merge in main</B>>, nodesep=0.9, ranksep=0.42, ranksep=0.45, pad=0.3, splines=polyline, newrank=true];
+  node  [fontname="Helvetica", fontsize=16, shape=box, style="rounded", width=5.4, height=0.62, fixedsize=true, penwidth=1.3];
+  edge  [fontname="Helvetica", fontsize=15, arrowhead=vee, arrowsize=1.1, penwidth=1.2];
+
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.32, height=0.32, fixedsize=true];
+  a [label="Issue is created and added to the board"];
+  b [label="Member takes the issue"];
+  c [label="Create feature branch from main"];
+  d [label="Implement the task and push commits"];
+  e [label="Open pull request linked to the issue"];
+  f [label="Build and Test workflow runs"];
+  d1 [shape=diamond, style=solid, label="", width=0.7, height=0.7, fixedsize=true];
+  g [label="Fix the problem and push", width=5.4];
+  h [label="Another member reviews the pull request"];
+  d2 [shape=diamond, style=solid, label="", width=0.7, height=0.7, fixedsize=true];
+  j [label="Update the code after feedback and push", width=5.4];
+  i [label="Merge pull request into main"];
+  k [label="Issue is closed and the task is Done"];
+  end [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.3, height=0.3, fixedsize=true];
+
+  start -> a -> b -> c -> d -> e -> f -> d1;
+  d1 -> g [label=" [a check fails] ", constraint=false];
+  g -> f [constraint=false];
+  d1 -> h [label="  [all checks pass]"];
+  h -> d2;
+  d2 -> j [label=" [changes requested] ", constraint=false];
+  j -> f [constraint=false];
+  d2 -> i [label="  [approved]"];
+  i -> k -> end;
+
+  {rank=same; d1; g}
+  {rank=same; d2; j}
+}

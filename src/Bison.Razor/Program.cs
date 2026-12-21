@@ -8,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+// The database file is set by BISONDBPATH. Without it, the file is placed in the temp folder.
 var dbPath = Environment.GetEnvironmentVariable("BISONDBPATH")
              ?? Path.Combine(Path.GetTempPath(), "bison.db");
 builder.Services.AddDbContext<BisonDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
@@ -77,6 +78,7 @@ app.MapGet("/", () => Results.Redirect("/obs")); //Redirects to the observations
 app.Run();
 
 
+// Creates a user with a confirmed email, unless a user with that email exists.
 static async Task SeedUserAsync(
     UserManager<Author> userManager, string email, string? password)
 {
@@ -97,4 +99,5 @@ static async Task SeedUserAsync(
 
     if (!result.Succeeded) throw new InvalidOperationException(string.Join("; ", result.Errors.Select(e => e.Description)));
 }
+// Makes Program visible to the integration tests.
 public partial class Program { }

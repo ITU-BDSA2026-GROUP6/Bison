@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace Bison.Razor.Pages.Account;
 
 [Authorize]
+/// <summary>Lets a logged-in user change their username.</summary>
 public class UsernameModel : PageModel
 {
     private readonly UserManager<Author> _userManager;

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Bison.Razor.Pages;
 
+/// <summary>The observations of one user, newest first, one page at a time.</summary>
 public class UserTimelineModel : PageModel
 {
     private readonly IObservationService _service;
