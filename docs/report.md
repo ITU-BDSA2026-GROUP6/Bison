@@ -4,13 +4,13 @@ subtitle: "ITU BDSA 2026 Group 6"
 date: "December 21 2026"
 ---
 
-| Name                 | Email         | GitHub         |
-| -------------------- | ------------- | -------------- |
-| Axel Bror Jensen     | Axje@itu.dk   | AxelBrorJensen |
-| Bertram Haack Jensen | behj@itu.dk   | bertram-a11y   |
-| August Thomsen       | s24721@itu.dk | augustersej123 |
-| Mikkel Aagaard       | Ihaa@itu.dk   | ihaa-2409      |
-| Vitus Jackson-Holck  | Vitj@itu.dk   | Vitusjh        |
+| Name                 | Email (ITU-ID)         | GitHub         |
+| -------------------- | ---------------------- | -------------- |
+| Axel Bror Jensen     | Axje@itu.dk   (axje)   | AxelBrorJensen |
+| Bertram Haack Jensen | behj@itu.dk   (behj)   | bertram-a11y   |
+| August Thomsen       | s24721@itu.dk (s24721) | augustersej123 |
+| Mikkel Aagaard       | Ihaa@itu.dk   (Ihaa)   | ihaa-2409      |
+| Vitus Jackson-Holck  | Vitj@itu.dk   (Vitj)   | Vitusjh        |
 
 
 **Source code:**  
@@ -374,8 +374,6 @@ For the project we decided to use the MIT license, as it is a simple, versatile 
 
 ### LLMs, ChatGPT, CoPilot, and others
 
-State which LLM(s) were used during development of your project. In case you were not using any, just state so. In case you were using an LLM to support your development, briefly describe when and how it was applied. In particular, describe how you validated the generated code. Reflect in writing to which degree the responses of the LLM were helpful. Discuss briefly if application of LLMs sped up your development or if the contrary was the case.
-
 We used different LLM models in our project depending on the author of each commit. Members of the group have different models available, so several models assisted in the project.
 
 The LLM models used are as follows: 
@@ -384,9 +382,9 @@ GitHub Copilot, powered by an AI assistant using the Copilot SDK in VS Code.
 
 Microsoft Copilot (powered by OpenAI's GPT models), which was made available through ITU.
 
-Claude (Anthropic), used through the Claude app.
+Claude (Anthropic), used through the Claude Desktop app.
 
-... (Hvilke modeller i har brugt. I kan spørge chatten hvad de er.)
+Codex (OpenAI), used through the Codex Desktop App.
 
 LLM use also varies among group members based on their individual coding style. Some may be more effective using different methods for interacting with LLMs.
 
