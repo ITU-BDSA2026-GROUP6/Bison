@@ -112,7 +112,8 @@ The test projects are organized by the layer or system behavior they test:
 
 ### Architecture of deployed application
 
-![Deployment Diagram](images/Deployment_Diagram.png){ width=50% }
+![Deployment Diagram](images/Deployment_Diagram.pdf){ width=50% }
+
 
 Bison follows a client-server architecture, where the user interface is accessed through a web browser and requests are processed by a server-side application. The client runs on the user’s device, while the server is deployed to Microsoft Azure App Service under the application name bdsagroup6bison. This separation allows users to access the application without installing Bison or its development tools locally. They only need a browser and an internet connection. The deployment diagram illustrates these two components, their communication over HTTPS, and the server’s connection to the database.
 
@@ -127,7 +128,7 @@ A typical request passes through several of these components. When a user opens 
 
 #### Data Storage and Authentication
 Bison uses SQLite to store application data. Unlike a database system running as a separate network service, SQLite stores its database in a file accessed by the server application. Entity Framework Core maps the application’s entities to database tables and handles database queries and updates. The database path is configured through the BISONDBPATH environment variable, with a temporary-directory fallback if this variable is not provided. Consequently, the production configuration must place the file on persistent storage if data is to be retained reliably across hosting changes.
-Authentication is handled by ASP.NET Core Identity within the same server application. The Author entity represents both an account and the owner of posts, and Identity data is stored in the same database as the other application data. After login, authentication cookies allow the server to recognize the user on subsequent requests. Ownership is associated with a stable account identifier rather than a username, so changing a username does not disconnect the account from its existing posts.
+Authentication is handled by ASP.NET Core Identity within the same server application. The Author entity represents both an account and the owner of posts, and Identity data is stored in the same database as the other application data. After login, authentication cookies allow the server to recognize the user on subsequent requests. Ownership is associated with a stable account identifier rather than a username, so changing a username does not disconnect the account from its existing posts. 
 
 #### Deployment
 Deployment is automated using GitHub Actions. Pushing a version tag beginning with v triggers a workflow that builds the application in Release configuration, publishes the required files, and deploys them to Azure App Service. When Bison starts, it applies database migrations and runs its initialization logic. GitHub Actions supports the deployment process but is not involved in normal user requests. Once deployed, the browser communicates directly with the hosted application, which processes requests and accesses its database.
